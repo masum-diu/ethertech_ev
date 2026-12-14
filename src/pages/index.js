@@ -197,13 +197,6 @@ export default function Home() {
 
         {/* CTA + STATS */}
         <section className={styles.cta}>
-          <div className={styles.ctaRow}>
-            <a href="#about" className={styles.ctaBtn}>Learn More About Us <Icon name="arrowRight" size="16px" /></a>
-            <div className={styles.ctaContact}>
-              <span className={styles.ctaIcon}><Icon name="phone" size="18px" /></span>
-              <div><b>Contact Us</b><p>{EMAIL}</p><p>{PHONE}</p></div>
-            </div>
-          </div>
           <div className={styles.statsBand}>
             <div className={styles.container}>
               <div className={styles.center}>
