@@ -172,6 +172,7 @@ const ICONS = {
 }
 
 ICONS.truckMove = { attrs: { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' }, inner: '<rect x="3" y="8" width="12" height="8" rx="1"></rect><polygon points="15 8 20 11 20 16 15 16"></polygon><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="18" r="2"></circle>' }
+ICONS.pinLine = { attrs: { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, inner: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>' }
 ICONS.x = { attrs: { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round' }, inner: '<path d="M18 6L6 18M6 6l12 12"></path>' }
 
 export default function Icon({ name, size = '1em', className, style }) {

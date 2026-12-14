@@ -46,6 +46,29 @@ export default function Home() {
   const [mode, setMode] = useState('whatsapp')
   const heroRefs = { section: useRef(null), bg: useRef(null), glow: useRef(null), blob1: useRef(null), blob2: useRef(null), content: useRef(null), tilt: useRef(null) }
   useHeroEffects(heroRefs)
+  const [td, setTd] = useState({ name: '', phone: '', vehicle: 'Electric 2-Wheeler', date: '', time: 'Morning', msg: '', website: '' })
+  const [tdState, setTdState] = useState('idle') // idle | sending | sent | error
+  const [tdError, setTdError] = useState('')
+  const [minDate, setMinDate] = useState('')
+  useEffect(() => { setMinDate(new Date().toISOString().slice(0, 10)) }, [])
+  const tdReady = td.name.trim() && td.phone.trim()
+  const submitTd = async (e) => {
+    e.preventDefault()
+    if (!tdReady || tdState === 'sending') return
+    setTdState('sending'); setTdError('')
+    try {
+      const r = await fetch('/api/test-drive', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(td),
+      })
+      const data = await r.json().catch(() => ({}))
+      if (!r.ok || !data.ok) throw new Error(data.error || 'Something went wrong. Please try again.')
+      setTdState('sent')
+    } catch (err) {
+      setTdError(err.message); setTdState('error')
+    }
+  }
   const [form, setForm] = useState({ name: '', phone: '', email: '', msg: '' })
 
   // Splash: show once per session, auto close.
@@ -266,6 +289,69 @@ export default function Home() {
                   {energyTags.map((t) => <div key={t}>{t}</div>)}
                 </div>
               </div>
+            </Reveal>
+            <Reveal>
+              <form id="test-drive" className={styles.tdCard} onSubmit={submitTd}>
+                <div className={styles.tdLeft}>
+                  <span className={styles.tdTag}>Test Drive</span>
+                  <h2>Book a Test Drive</h2>
+                  <p>Feel the ride before you decide. Pick a vehicle and a time that suits you, and our team will confirm your slot.</p>
+                  <ul className={styles.tdPerks}>
+                    <li><span className={styles.tdIc}><Icon name="stepClock" size="18px" /></span>Takes less than a minute</li>
+                    <li><span className={styles.tdIc}><Icon name="stepPhone" size="18px" /></span>We call to confirm your slot</li>
+                    <li><span className={styles.tdIc}><Icon name="pinLine" size="18px" /></span>Visit our exhibition center</li>
+                  </ul>
+                </div>
+                {tdState === 'sent' ? (
+                  <div className={styles.tdDone}>
+                    <div className={styles.tdDoneIcon}><Icon name="stepPhone" size="30px" /></div>
+                    <h3>Booking received!</h3>
+                    <p>Thank you, {td.name.split(' ')[0]}. Our team will call you on {td.phone} to confirm your test drive.</p>
+                    <button type="button" className={styles.tdAgain} onClick={() => { setTd({ name: '', phone: '', vehicle: 'Electric 2-Wheeler', date: '', time: 'Morning', msg: '', website: '' }); setTdState('idle') }}>Book another</button>
+                  </div>
+                ) : (
+                <div className={styles.tdFields}>
+                  <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.hp} value={td.website} onChange={(e) => setTd({ ...td, website: e.target.value })} />
+                  <label className={styles.tdField}>
+                    <span>Full name *</span>
+                    <input type="text" required placeholder="Your name" value={td.name} onChange={(e) => setTd({ ...td, name: e.target.value })} />
+                  </label>
+                  <label className={styles.tdField}>
+                    <span>Phone / WhatsApp *</span>
+                    <input type="tel" required placeholder="01XXXXXXXXX" value={td.phone} onChange={(e) => setTd({ ...td, phone: e.target.value })} />
+                  </label>
+                  <label className={`${styles.tdField} ${styles.tdFull}`}>
+                    <span>Vehicle</span>
+                    <select value={td.vehicle} onChange={(e) => setTd({ ...td, vehicle: e.target.value })}>
+                      <option>Electric 2-Wheeler</option>
+                      <option>Electric 3-Wheeler</option>
+                      <option>Electric Golf Cart</option>
+                    </select>
+                  </label>
+                  <label className={styles.tdField}>
+                    <span>Preferred date</span>
+                    <input type="date" min={minDate} value={td.date} onChange={(e) => setTd({ ...td, date: e.target.value })} />
+                  </label>
+                  <label className={styles.tdField}>
+                    <span>Preferred time</span>
+                    <select value={td.time} onChange={(e) => setTd({ ...td, time: e.target.value })}>
+                      <option>Morning</option>
+                      <option>Afternoon</option>
+                      <option>Evening</option>
+                    </select>
+                  </label>
+                  <label className={`${styles.tdField} ${styles.tdFull}`}>
+                    <span>Anything we should know? (optional)</span>
+                    <textarea placeholder="Tell us more" value={td.msg} onChange={(e) => setTd({ ...td, msg: e.target.value })} />
+                  </label>
+                  <button type="submit" className={`${styles.submit} ${styles.tdFull}`} disabled={!tdReady || tdState === 'sending'}>
+                    <i className={styles.shine} />
+                    <span className={styles.submitIn}>{tdState === 'sending' ? 'Sending…' : <>Book Test Drive <Icon name="arrowRight" size="16px" /></>}</span>
+                  </button>
+                  {tdState === 'error' && <p className={`${styles.tdErr} ${styles.tdFull}`}>{tdError}</p>}
+                </div>
+                )}
+              </form>
             </Reveal>
           </div>
         </section>

@@ -1,5 +1,6 @@
 import styles from '@/styles/Home.module.css'
 import Icon from './Icon'
+import BackToTop from './BackToTop'
 import { COMPANY, PHONE, PHONE_RAW, EMAIL, WHATSAPP, FACEBOOK } from './config'
 
 export default function Footer() {
@@ -48,9 +49,15 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} {COMPANY}. All rights reserved.</p>
         </div>
       </footer>
-      <a className={styles.float} href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-        <span className={styles.floatPulse} /><Icon name="whatsapp" size="30px" />Need Help? Chat with us
-      </a>
+      <BackToTop />
+      <div className={styles.floatStack}>
+        <a className={`${styles.float} ${styles.floatTd}`} href="/#test-drive" aria-label="Book a Test Drive">
+          <span className={`${styles.floatPulse} ${styles.floatPulseTd}`} /><Icon name="rickshaw" size="30px" />Book a Test Drive
+        </a>
+        <a className={styles.float} href={WHATSAPP} target="_blank" rel="noopener noreferrer">
+          <span className={styles.floatPulse} /><Icon name="whatsapp" size="30px" />Need Help? Chat with us
+        </a>
+      </div>
     </>
   )
 }

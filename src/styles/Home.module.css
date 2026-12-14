@@ -486,3 +486,133 @@
 .statsLine { background: rgba(255,255,255,.55); }
 .statIcon { border-color: #fff; }
 .arrow:hover, .arrowDark:hover, .socials a:hover, .cLinks a:hover span { color: #fff; }
+
+/* ---------- 320px hardening ---------- */
+/* grid items may shrink below their content width (stops sliders pushing the page wider) */
+.galGrid > *, .grid2 > *, .grid3 > *, .grid4 > *, .grid4s > *, .howGrid > *, .grid4s2 > *, .tagGrid > *, .contactGrid > *, .aboutGrid > *, .footerInner > * { min-width: 0; }
+.galSlider, .prodSlider, .catSlider { max-width: 100%; }
+@media (max-width: 860px) {
+  .galGrid { grid-template-columns: minmax(0, 1fr); }
+  .aboutGrid, .grid2, .contactGrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 400px) {
+  .section { padding: 56px 14px; }
+  .container6, .container { max-width: 100%; }
+  .awardImg { width: 190px; }
+  .arrowDark { width: 38px; height: 38px; }
+  .arrowL { left: 6px; }
+  .arrowR { right: 6px; }
+  .toggle button { font-size: 13px; padding: 10px 4px; gap: 6px; }
+  .contactSec { padding: 48px 12px; }
+  .contactGrid { padding: 24px 12px; }
+  .formCard { padding: 16px 12px; }
+  .contactLeft h2 { font-size: 30px; }
+  .contactLeft > p { font-size: 16px; }
+  .prodTitle { font-size: 24px; margin-bottom: 24px; }
+  .prodSlide { padding: 16px; }
+  .prodSlider { height: 300px; border-radius: 24px; }
+  .catTitle, .galTitle, .howTitle, .pageTitle, .pageTitle2 { font-size: 28px; }
+  .howCard { padding: 24px 16px; }
+  .howCard h3 { font-size: 18px; }
+  .tagGrid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tagGrid div { padding: 12px 8px; font-size: 14px; }
+  .energyCard { padding: 24px 18px; border-radius: 28px; }
+  .quote p { font-size: 15px; }
+  .footerBottom { font-size: 12px; }
+  .float { padding: 10px 12px; font-size: 11px; gap: 6px; }
+  .float svg { width: 24px; height: 24px; }
+  .ctaBtn { padding: 12px 20px; font-size: 14px; }
+  .splashInner { padding: 16px; }
+  .splashLogoImg { height: 44px; }
+}
+@media (max-width: 400px) {
+  .eyebrow { justify-content: center; text-align: center; letter-spacing: .16em; font-size: 11px; line-height: 1.5; }
+  .eyebrow::before { display: none; }
+  /* floating WhatsApp: icon only on tiny screens so it stops covering content */
+  .float { font-size: 0; padding: 12px; gap: 0; }
+  .float svg { width: 28px; height: 28px; }
+}
+
+/* Authorized Distributor captions: icon sits right next to the text, centred as a group */
+.distCap { justify-content: center; flex-wrap: nowrap; padding: 0 8px; width: 100%; }
+.distCap span { flex: 0 0 auto; line-height: 1; }
+.distCap p { flex: 0 1 auto; text-align: center; }
+@media (max-width: 860px) {
+  .distCol + .distCol { margin-top: 8px; }
+  .distCard { margin-bottom: 20px; }
+}
+
+/* Distributor captions: always one line; font scales with the column width */
+.distCol { container-type: inline-size; width: 100%; }
+.distCap { gap: 10px; }
+.distCap p { white-space: nowrap; font-size: clamp(9px, calc(4.1cqw - 1.5px), 16px); }
+@media (max-width: 400px) { .distBox { padding: 20px 12px; } }
+
+/* ---------- Book a Test Drive ---------- */
+.tdCard { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 40px; padding: 48px; border-radius: 40px; background: #fff; border: 1px solid #f3f4f6; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+.tdLeft h2 { font-size: 30px; font-weight: 700; margin-bottom: 14px; }
+.tdLeft p { color: #4b5563; line-height: 1.75; }
+.tdTag { display: inline-block; margin-bottom: 14px; padding: 4px 14px; border-radius: 999px; background: rgba(252,184,19,.18); color: var(--dark); font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.tdPerks { list-style: none; margin-top: 24px; display: grid; gap: 14px; }
+.tdPerks li { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.tdPerks svg { flex-shrink: 0; padding: 7px; width: 34px; height: 34px; border-radius: 10px; background: var(--green); color: #fff; box-sizing: border-box; }
+.tdFields { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: start; }
+.tdFull { grid-column: 1 / -1; }
+.tdField { display: grid; gap: 6px; min-width: 0; }
+.tdField span { font-size: 13px; font-weight: 600; color: #4b5563; }
+.tdField input, .tdField select, .tdField textarea { width: 100%; min-width: 0; padding: 13px 14px; border-radius: 12px; border: 1px solid #e5e7eb; background: rgba(249,250,251,.8); color: #111827; outline: none; transition: all .3s; }
+.tdField textarea { height: 92px; resize: none; }
+.tdField input:focus, .tdField select:focus, .tdField textarea:focus { background: #fff; border-color: var(--green); box-shadow: 0 0 0 4px rgba(252,184,19,.18); }
+.tdFields .submit:disabled { opacity: .55; cursor: not-allowed; }
+.tdOk { padding: 12px 14px; border-radius: 12px; background: #fff8e1; color: #6b4e00; font-size: 14px; line-height: 1.5; }
+@media (max-width: 860px) {
+  .tdCard { grid-template-columns: minmax(0, 1fr); padding: 28px 20px; border-radius: 28px; gap: 28px; }
+  .tdLeft h2 { font-size: 26px; }
+}
+@media (max-width: 480px) {
+  .tdFields { grid-template-columns: minmax(0, 1fr); }
+  .tdFull { grid-column: auto; }
+  .tdCard { padding: 24px 14px; }
+}
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.tdErr { padding: 12px 14px; border-radius: 12px; background: #fef2f2; color: #991b1b; font-size: 14px; line-height: 1.5; }
+.tdDone { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; padding: 24px 12px; }
+.tdDoneIcon { width: 72px; height: 72px; border-radius: 22px; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; }
+.tdDone h3 { font-size: 24px; font-weight: 700; }
+.tdDone p { color: #4b5563; line-height: 1.7; max-width: 26rem; }
+.tdAgain { margin-top: 6px; padding: 10px 24px; border-radius: 999px; border: 2px solid var(--green); background: none; color: var(--dark); font-weight: 700; cursor: pointer; transition: all .3s; }
+.tdAgain:hover { background: var(--green); color: #fff; }
+
+/* Test-drive perks + button: icons centred in fixed boxes, same style */
+.tdPerks svg { padding: 0; width: 18px; height: 18px; background: none; border-radius: 0; color: inherit; display: block; }
+.tdIc { width: 36px; height: 36px; flex: none; border-radius: 10px; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; }
+.tdPerks li { align-items: center; }
+.submitIn { line-height: 1; }
+.submitIn svg { display: block; flex: none; }
+/* all single-line test-drive fields share one height (date input was taller than the select) */
+.tdField input, .tdField select { height: 48px; box-sizing: border-box; }
+.tdField input[type="date"] { appearance: none; -webkit-appearance: none; display: block; line-height: 1.2; }
+
+/* ---------- Floating buttons: Test Drive (yellow) stacked above WhatsApp (green) ---------- */
+.floatStack { position: fixed; right: 20px; bottom: 20px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.floatStack .float { position: relative; right: auto; bottom: auto; }
+.floatTd { background: linear-gradient(90deg, var(--green), var(--emerald)); color: #fff; }
+.floatPulseTd { background: var(--green); }
+.floatTd:hover { transform: translateY(-2px); }
+.float { transition: transform .3s; }
+.tdCard { scroll-margin-top: 110px; }
+@media (max-width: 560px) { .floatStack { right: 12px; bottom: 12px; gap: 10px; } }
+@media (max-width: 400px) {
+  .floatStack { right: 12px; bottom: 12px; }
+  .floatTd { font-size: 0; padding: 12px; gap: 0; }
+  .floatTd svg { width: 28px; height: 28px; }
+}
+.tdField input, .tdField select { font-family: inherit; font-size: 15px; }
+
+/* ---------- Back to top (bottom-left, shows after scrolling) ---------- */
+.toTop { position: fixed; left: 20px; bottom: 20px; z-index: 40; width: 48px; height: 48px; border-radius: 50%; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--green), var(--emerald)); color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.28); opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .3s, transform .3s, visibility .3s; }
+.toTopOn { opacity: 1; visibility: visible; transform: none; }
+.toTopOn:hover { transform: translateY(-3px); }
+.toTopIcon { display: block; transform: rotate(180deg); }
+@media (max-width: 560px) { .toTop { left: 12px; bottom: 12px; width: 44px; height: 44px; } }
