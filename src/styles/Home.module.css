@@ -469,3 +469,20 @@
 .logoImgLight { filter: brightness(0) invert(1); }
 .splashLogoImg { height: 56px; width: auto; filter: brightness(0) invert(1); margin-bottom: 20px; }
 @media (max-width: 360px) { .logoImg { height: 30px; } }
+
+/* ---------- Accent text override: yellow text -> white (dark sections) / dark (light sections) ----------
+   Delete this block to go back to the yellow accent text. */
+.eyebrow, .trophy, .quote b, .footerInner h4, .addrPin, .flink svg, .cLinks span { color: #fff; }
+.eyebrow::before { background: rgba(255,255,255,.6); }
+.gradText { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #fff; }
+.kicker, .title span, .stat, .statNum, .faq button span, .stepIcon, .howIcon, .howTruck,
+.nav > a:hover, .dropBtn:hover, .dropMenu a:hover, .contactMini a:hover { color: var(--dark); }
+
+/* ---------- Text on yellow (#fcb813) backgrounds -> white ----------
+   Delete this block to go back to dark text on yellow. */
+.btn, .btnGreen, .ctaBtn, .submit, .toggle .tOn, .ctaIcon, .contactMini i, .logoMark { color: #fff; }
+.statsBand, .stat, .statNum { color: #fff; }
+.stat p:last-child { color: rgba(255,255,255,.92); }
+.statsLine { background: rgba(255,255,255,.55); }
+.statIcon { border-color: #fff; }
+.arrow:hover, .arrowDark:hover, .socials a:hover, .cLinks a:hover span { color: #fff; }
