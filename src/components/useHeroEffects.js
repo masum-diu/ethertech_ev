@@ -27,13 +27,13 @@ export default function useHeroEffects({ section, bg, glow, blob1, blob2, conten
       const bx = lerp(nx + 0.5, -30, 30), by = lerp(ny + 0.5, -20, 20)
       blob1.current.style.translate = `${bx}px ${by}px`
       blob2.current.style.translate = `${bx}px ${by}px`
-      glow.current.style.background = `radial-gradient(600px circle at ${lerp(nx + 0.5, 35, 65)}% ${lerp(ny + 0.5, 35, 65)}%, rgba(63,112,77,0.35), transparent 65%)`
+      glow.current.style.background = `radial-gradient(600px circle at ${lerp(nx + 0.5, 35, 65)}% ${lerp(ny + 0.5, 35, 65)}%, rgba(252,184,19,0.28), transparent 65%)`
     }
     const onLeave = () => {
       spring.set(0, 0)
       blob1.current.style.translate = '0px 0px'
       blob2.current.style.translate = '0px 0px'
-      glow.current.style.background = 'radial-gradient(600px circle at 50% 50%, rgba(63,112,77,0.35), transparent 65%)'
+      glow.current.style.background = 'radial-gradient(600px circle at 50% 50%, rgba(252,184,19,0.28), transparent 65%)'
     }
     const onScroll = () => {
       const r = sec.getBoundingClientRect()

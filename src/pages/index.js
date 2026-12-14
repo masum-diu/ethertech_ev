@@ -76,7 +76,7 @@ export default function Home() {
         <div className={styles.splash}>
           <ParticleCanvas quantity={100} />
           <div className={styles.splashInner}>
-            <div className={styles.splashLogo}><span className={styles.logoMark}>⚡</span>{COMPANY}</div>
+            <img src="/logo.png" alt={COMPANY} className={styles.splashLogoImg} />
             <p>Your tagline goes here</p>
             <button onClick={closeSplash}>Tap Here to Learn more</button>
           </div>

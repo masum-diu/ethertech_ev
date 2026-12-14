@@ -31,7 +31,7 @@ export default function ParticleCanvas({ quantity = 100, style }) {
     }
 
     const draw = () => {
-      ctx.fillStyle = '#111827'
+      ctx.fillStyle = '#111111'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
       particles.forEach((p, i) => {
         p.x += p.vx

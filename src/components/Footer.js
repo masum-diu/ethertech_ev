@@ -10,7 +10,7 @@ export default function Footer() {
         <div className={styles.blobA} /><div className={styles.blobB} />
         <div className={styles.footerInner}>
           <div className={styles.footerCol5}>
-            <a href="/" className={`${styles.logo} ${styles.logoLight}`}><span className={styles.logoMark}>⚡</span>{COMPANY}</a>
+            <a href="/" className={styles.logo}><img src="/logo.png" alt={COMPANY} className={`${styles.logoImg} ${styles.logoImgLight}`} /></a>
             <div className={styles.quote}>
               <span className={styles.quoteBar} />
               <span className={styles.quoteMark}>”</span>

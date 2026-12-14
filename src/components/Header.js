@@ -30,7 +30,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={styles.headerLine} />
       <div className={`${styles.headerInner} ${scrolled ? styles.compact : ''}`}>
-        <Tilt max={12} perspective={600} stiffness={200} damping={15}><a href="/" className={styles.logo}><span className={styles.logoMark}>⚡</span>{COMPANY}</a></Tilt>
+        <Tilt max={12} perspective={600} stiffness={200} damping={15}><a href="/" className={styles.logo}><img src="/logo.png" alt={COMPANY} className={styles.logoImg} /></a></Tilt>
 
         <nav className={`${styles.nav} ${open ? styles.navOpen : ''}`}>
           {nav.map(([label, href]) => (
