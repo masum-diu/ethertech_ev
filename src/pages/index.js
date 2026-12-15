@@ -128,7 +128,7 @@ export default function Home({ cms = {}, footer = {} }) {
   return (
     <div className={styles.page}>
       <Head>
-        <title>{cms.metaTitle ? `${cms.metaTitle} | ${COMPANY}` : `${COMPANY} – Where Green Energy Meets the Road`}</title>
+        <title>{`${COMPANY} – Where Green Energy Meets the Road`}</title>
         <meta name="description" content={cms.metaDescription || `${COMPANY} – electric mobility solutions`} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />

@@ -99,7 +99,6 @@ export function pickHome(page) {
   }
 
   const meta = page.head || {}
-  if (meta.title) out.metaTitle = meta.title
   if (meta.description) out.metaDescription = meta.description
   return out
 }
