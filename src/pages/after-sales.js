@@ -7,6 +7,7 @@ import Reveal from '@/components/Reveal'
 import Placeholder from '@/components/Placeholder'
 import Icon from '@/components/Icon'
 import { COMPANY } from '@/components/config'
+import { fetchFooter } from '@/lib/cms'
 
 const services = [
   ['stepDoc', 'Repair & Maintenance', 'Describe your repair and maintenance service here.'],
@@ -21,7 +22,11 @@ const faqs = [
   ['How long does a battery last?', 'Replace with your own answer.'],
 ]
 
-export default function AfterSales() {
+export async function getStaticProps() {
+  return { props: { footer: await fetchFooter() }, revalidate: 60 }
+}
+
+export default function AfterSales({ footer = {} }) {
   const [open, setOpen] = useState(0)
   return (
     <div className={styles.page}>
@@ -63,7 +68,7 @@ export default function AfterSales() {
           </div>
         </section>
       </main>
-      <Footer />
+      <Footer data={footer} />
     </div>
   )
 }

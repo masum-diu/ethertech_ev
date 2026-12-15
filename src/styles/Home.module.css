@@ -2,16 +2,16 @@
 .page { --green: #fcb813; --amber-d: #b97c00; --dark: #181b20; --accent: #f97316; --emerald: #f59e0b; color: var(--dark); background: #fff; overflow-x: clip; }
 
 /* ---------- Shared bits ---------- */
-.container { max-width: 80rem; margin: 0 auto; }
-.container6 { max-width: 72rem; margin: 0 auto; }
+.container { max-width: calc(80rem - 48px); margin: 0 auto; } /* = navbar content width (80rem minus its 24px side padding) */
+.container6 { max-width: calc(80rem - 48px); margin: 0 auto; }
 .center { text-align: center; }
 .z30 { position: relative; z-index: 30; }
 .section { padding: 96px 24px; background: #fff; }
 .gray { background: #f9fafb; }
-.tight { padding: 48px 16px; }
+.tight { padding: 48px 24px; }
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
 .in { opacity: 1; transform: none; }
-.ph { width: 100%; height: 100%; min-height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, #f5efdf, #f3f4f6 60%, #e5e7eb); color: #a8977a; font-size: 13px; font-weight: 600; text-align: center; padding: 12px; }
+.ph { position: relative; width: 100%; height: 100%; min-height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, #f5efdf, #f3f4f6 60%, #e5e7eb); color: #a8977a; font-size: 13px; font-weight: 600; text-align: center; padding: 12px; }
 .phFlat { border-radius: 0; }
 .shine { position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent); transition: transform .7s; }
 .btn:hover .shine, .submit:hover .shine { transform: translateX(100%); }
@@ -155,7 +155,7 @@
 .awards { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--dark), #221d10, #0d0d0d); color: #fff; padding: 128px 24px; }
 .awardGlow { position: absolute; inset: 0; opacity: .03; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 20px 20px; }
 .awardsTitle { font-size: clamp(30px, 5vw, 48px); font-weight: 800; margin-bottom: 64px; }
-.stageWrap { position: relative; max-width: 64rem; margin: 0 auto; }
+.stageWrap { position: relative; max-width: calc(80rem - 48px); margin: 0 auto; }
 .beam { position: absolute; left: 50%; margin-left: -150px; top: -8px; width: 300px; height: 360px; transform-origin: top center; animation: sway 13s ease-in-out infinite; background: linear-gradient(to bottom, rgba(255,255,255,.14), transparent); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); pointer-events: none; z-index: 1; }
 .stage { position: relative; z-index: 10; height: 540px; display: flex; align-items: center; justify-content: center; }
 .stageGlow { position: absolute; width: 420px; height: 300px; border-radius: 50%; background: rgba(252,211,77,.12); filter: blur(60px); }
@@ -240,7 +240,7 @@
 
 /* ---------- Contact ---------- */
 .contactSec { padding: 112px 24px; background: linear-gradient(to bottom, #fff, rgba(255,248,225,.7), #fff); }
-.contactCard { position: relative; max-width: 64rem; margin: 0 auto; border-radius: 40px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
+.contactCard { position: relative; max-width: calc(80rem - 48px); margin: 0 auto; border-radius: 40px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.25); }
 .cBg { position: absolute; inset: 0; background: linear-gradient(135deg, var(--dark), #221d10, #0d0d0d); }
 .cb1, .cb2, .cb3 { position: absolute; border-radius: 50%; filter: blur(64px); }
 .cb1 { top: -96px; left: -80px; width: 320px; height: 320px; background: rgba(252,184,19,.4); }
@@ -616,3 +616,15 @@
 .toTopOn:hover { transform: translateY(-3px); }
 .toTopIcon { display: block; transform: rotate(180deg); }
 @media (max-width: 560px) { .toTop { left: 12px; bottom: 12px; width: 44px; height: 44px; } }
+
+/* Clients & Partners: real logos from the CMS */
+.clientGridFlex { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; }
+.clientImg { width: 100%; height: 100%; object-fit: contain; border-radius: 50%; padding: 18px; box-sizing: border-box; }
+
+/* Smart Energy Stations image box needs a real height (its .prodSlide height:100% collapses) */
+.prodSlider.energyBox { height: 500px; }
+@media (max-width: 1024px) { .prodSlider.energyBox { height: 350px; } }
+@media (max-width: 560px) { .prodSlider.energyBox { height: 300px; } }
+
+/* Categories slide that is just one full-width image from the CMS */
+.catImg.catImgFull { width: 100%; }

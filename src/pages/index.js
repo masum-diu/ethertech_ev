@@ -11,7 +11,8 @@ import HowItWorks from '@/components/HowItWorks'
 import Icon from '@/components/Icon'
 import useHeroEffects from '@/components/useHeroEffects'
 import Reveal, { Counter } from '@/components/Reveal'
-import { COMPANY, PHONE, PHONE_RAW, EMAIL, WHATSAPP } from '@/components/config'
+import { COMPANY, PHONE, PHONE_RAW, EMAIL } from '@/components/config'
+import { fetchPage, pickHome, fetchFooter } from '@/lib/cms'
 
 const products = [
   ['Electric Tricycle', 3],
@@ -40,7 +41,14 @@ function Tag({ children }) {
   return <span className={styles.eyebrow}>{children}</span>
 }
 
-export default function Home() {
+// Content comes from the CMS (page 12) and is refreshed at most once a minute.
+// If the CMS is unreachable the built-in defaults below are used instead.
+export async function getStaticProps() {
+  const [page, footer] = await Promise.all([fetchPage(), fetchFooter()])
+  return { props: { cms: pickHome(page), footer }, revalidate: 60 }
+}
+
+export default function Home({ cms = {}, footer = {} }) {
   const [splash, setSplash] = useState(true)
   const [award, setAward] = useState(0)
   const [mode, setMode] = useState('whatsapp')
@@ -69,7 +77,17 @@ export default function Home() {
       setTdError(err.message); setTdState('error')
     }
   }
-  const [form, setForm] = useState({ name: '', phone: '', email: '', msg: '' })
+  const [form, setForm] = useState({ name: '', phone: '', email: '', msg: '', website: '' })
+  const productList = cms.products || products.map(([name, count]) => ({ name, images: Array.from({ length: count }) }))
+  const awardList = cms.awardImages
+    ? cms.awardImages.map((src, i) => [awards[i]?.[0] || 'Award', awards[i]?.[1] || '', src])
+    : awards
+  const awardNow = awardList[award % awardList.length]
+  const heroFull = cms.heroTitle || 'Your tagline in Bangla or English'
+  const brandUp = COMPANY.toUpperCase()
+  const heroHasBrand = !cms.heroTitle || heroFull.toUpperCase().endsWith(brandUp)
+  const heroBrand = heroHasBrand ? (cms.heroTitle ? heroFull.slice(-brandUp.length).toUpperCase() : brandUp) : ''
+  const heroLead = cms.heroTitle && heroHasBrand ? heroFull.slice(0, -brandUp.length).trim() : heroFull
 
   // Splash: show once per session, auto close.
   useEffect(() => {
@@ -80,17 +98,38 @@ export default function Home() {
   const closeSplash = () => { sessionStorage.setItem('splash', '1'); setSplash(false) }
 
 
-  const submit = () => {
-    const text = `Name: ${form.name}\n${mode === 'whatsapp' ? `Phone: ${form.phone}` : `Email: ${form.email}`}\n${form.msg}`
-    if (mode === 'whatsapp') window.open(`${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank')
-    else window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Enquiry from ' + form.name)}&body=${encodeURIComponent(text)}`
+  const [cState, setCState] = useState('idle') // idle | sending | sent | error
+  const [cError, setCError] = useState('')
+  const submit = async (e) => {
+    e.preventDefault()
+    if (cState === 'sending') return
+    setCState('sending'); setCError('')
+    try {
+      const r = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          phone: mode === 'whatsapp' ? form.phone : '',
+          email: mode === 'email' ? form.email : '',
+          subject: 'Website enquiry',
+          message: form.msg,
+          website: form.website,
+        }),
+      })
+      const data = await r.json().catch(() => ({}))
+      if (!r.ok || !data.ok) throw new Error(data.error || 'Something went wrong. Please try again.')
+      setCState('sent')
+    } catch (err) {
+      setCError(err.message); setCState('error')
+    }
   }
 
   return (
     <div className={styles.page}>
       <Head>
-        <title>{COMPANY} – Where Green Energy Meets the Road</title>
-        <meta name="description" content={`${COMPANY} – electric mobility solutions`} />
+        <title>{cms.metaTitle ? `${cms.metaTitle} | ${COMPANY}` : `${COMPANY} – Where Green Energy Meets the Road`}</title>
+        <meta name="description" content={cms.metaDescription || `${COMPANY} – electric mobility solutions`} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.ico" />
       </Head>
@@ -112,7 +151,9 @@ export default function Home() {
         {/* HERO: single zoomed background image + overlays (not a slider) */}
         <section id="home" ref={heroRefs.section} className={styles.hero}>
           <div ref={heroRefs.bg} className={styles.heroBg}>
-            <Placeholder label="Hero background image" className={styles.heroPh} />
+            {cms.heroImage
+              ? <img src={cms.heroImage} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
+              : <Placeholder label="Hero background image" className={styles.heroPh} />}
             <div className={styles.heroShade} />
           </div>
           <div ref={heroRefs.glow} className={styles.heroGlow} />
@@ -121,12 +162,12 @@ export default function Home() {
           <div className={styles.heroGrid} />
           <div ref={heroRefs.content} className={styles.heroInner}>
             <div ref={heroRefs.tilt} className={styles.heroTilt}>
-              <span className={`${styles.eyebrow} ${styles.blurIn}`} style={{ animationDelay: '.1s' }}>Green Mobility for Bangladesh</span>
+              <span className={`${styles.eyebrow} ${styles.blurIn}`} style={{ animationDelay: '.1s' }}>{cms.eyebrow || 'Green Mobility for Bangladesh'}</span>
               <h1 className={`${styles.blurIn} ${styles.z60}`} style={{ animationDelay: '.3s' }}>
-                Your tagline in Bangla or English<br />
-                <span className={styles.gradText}>{COMPANY.toUpperCase()}</span>
+                {heroLead}<br />
+                <span className={styles.gradText}>{heroBrand}</span>
               </h1>
-              <p className={`${styles.heroSub} ${styles.blurIn}`} style={{ animationDelay: '.5s' }}>Working for Green Mobility in Bangladesh</p>
+              <p className={`${styles.heroSub} ${styles.blurIn}`} style={{ animationDelay: '.5s' }}>{cms.heroSub || 'Working for Green Mobility in Bangladesh'}</p>
               <div className={`${styles.buttons} ${styles.blurIn}`} style={{ animationDelay: '.7s' }}>
                 <a className={`${styles.btn} ${styles.btnLg}`} href="#products"><i className={styles.shine} />Explore Solutions</a>
                 <a className={styles.ghost} href="#about">Learn More</a>
@@ -142,22 +183,16 @@ export default function Home() {
             <Reveal>
               <div className={styles.frame}>
                 <div className={styles.frameBack} />
-                <Placeholder label="About image" className={styles.frameImg} />
+                <Placeholder label="About image" src={cms.aboutImage} className={styles.frameImg} />
               </div>
             </Reveal>
             <Reveal delay={120}>
-              <h2 className={styles.kicker}>About Us</h2>
-              <h3 className={styles.bigTitle}>Quality Builds Value, Value Creates Brand</h3>
-              <p className={styles.justify}>
-                Write your company introduction here. Describe the local market you serve, the products you offer,
-                and the partners behind them. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
-                tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation
-                ullamco laboris nisi ut aliquip ex ea commodo consequat.
-              </p>
-              <p className={styles.justify}>
-                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-              </p>
+              <h2 className={styles.kicker}>{cms.aboutKicker || 'About Us'}</h2>
+              <h3 className={styles.bigTitle}>{cms.aboutHeading || 'Quality Builds Value, Value Creates Brand'}</h3>
+              {(cms.aboutParas || [
+                'Write your company introduction here. Describe the local market you serve, the products you offer, and the partners behind them. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+                'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+              ]).map((t, i) => <p key={i} className={styles.justify}>{t}</p>)}
             </Reveal>
           </div>
         </section>
@@ -165,13 +200,19 @@ export default function Home() {
         {/* CLIENTS */}
         <section id="clients" className={`${styles.section} ${styles.gray}`}>
           <div className={`${styles.container} ${styles.center}`}>
-            <Reveal><h3 className={styles.h3c}>Clients &amp; Partners</h3></Reveal>
-            <div className={styles.clientGrid}>
-              {Array.from({ length: 18 }).map((_, i) => (
-                <Reveal key={i} delay={(i % 6) * 60}>
-                  <div className={styles.clientDot}>Logo {i + 1}</div>
-                </Reveal>
-              ))}
+            <Reveal><h3 className={styles.h3c}>{cms.clientsTitle || 'Clients & Partners'}</h3></Reveal>
+            <div className={`${styles.clientGrid} ${cms.clientImages ? styles.clientGridFlex : ''}`}>
+              {cms.clientImages
+                ? cms.clientImages.map((src, i) => (
+                  <Reveal key={src} delay={i * 80}>
+                    <div className={styles.clientDot}><img src={src} alt={`Client ${i + 1}`} loading="lazy" className={styles.clientImg} /></div>
+                  </Reveal>
+                ))
+                : Array.from({ length: 18 }).map((_, i) => (
+                  <Reveal key={i} delay={(i % 6) * 60}>
+                    <div className={styles.clientDot}>Logo {i + 1}</div>
+                  </Reveal>
+                ))}
             </div>
           </div>
         </section>
@@ -181,11 +222,11 @@ export default function Home() {
           <div className={styles.container}>
             <Reveal>
               <div className={styles.distBox}>
-                <h3 className={styles.h3c}>Authorized Distributor Of</h3>
+                <h3 className={styles.h3c}>{cms.distTitle || 'Authorized Distributor Of'}</h3>
                 <div className={styles.grid2}>
-                  {[['🤝', 'Quality | Commitment | Partnership'], ['⚙️', 'Pioneer in Electric 3w | 2w | Battery Swapping']].map(([ic, t], i) => (
+                  {[['🤝', cms.distCaps?.[0] || 'Quality | Commitment | Partnership'], ['⚙️', cms.distCaps?.[1] || 'Pioneer in Electric 3w | 2w | Battery Swapping']].map(([ic, t], i) => (
                     <div key={i} className={styles.distCol}>
-                      <div className={styles.distCard}><Placeholder label={`Brand logo ${i + 1}`} className={styles.phFlat} /></div>
+                      <div className={styles.distCard}><Placeholder label={`Brand logo ${i + 1}`} src={cms.distImages?.[i]} fit="contain" className={styles.phFlat} /></div>
                       <div className={styles.distCap}><span>{ic}</span><p>{t}</p></div>
                     </div>
                   ))}
@@ -200,7 +241,7 @@ export default function Home() {
           <div className={styles.statsBand}>
             <div className={styles.container}>
               <div className={styles.center}>
-                <h2 className={styles.statsTitle}>Our Market Presence</h2>
+                <h2 className={styles.statsTitle}>{cms.statsTitle || 'Our Market Presence'}</h2>
                 <div className={styles.statsLine} />
               </div>
               <div className={styles.grid4s}>
@@ -227,21 +268,21 @@ export default function Home() {
             <div className={styles.stage}>
               <div className={styles.stageGlow} />
               <Tilt key={award} listen="parent" max={6} perspective={1200} stiffness={120} damping={16} className={styles.awardImg}>
-                <div className={styles.z50}><Placeholder label={awards[award][0]} className={styles.awardPh} /></div>
-                <Placeholder label="" className={`${styles.awardPh} ${styles.reflect}`} />
+                <div className={styles.z50}><Placeholder label={awardNow[0]} src={awardNow[2]} fit="contain" className={styles.awardPh} /></div>
+                <Placeholder label="" src={awardNow[2]} fit="contain" className={`${styles.awardPh} ${styles.reflect}`} />
               </Tilt>
-              <button className={`${styles.arrowDark} ${styles.arrowL}`} aria-label="Previous award" onClick={() => setAward((award + awards.length - 1) % awards.length)}><Icon name="chevronLeft" size="16px" /></button>
-              <button className={`${styles.arrowDark} ${styles.arrowR}`} aria-label="Next award" onClick={() => setAward((award + 1) % awards.length)}><Icon name="chevronRight" size="16px" /></button>
+              <button className={`${styles.arrowDark} ${styles.arrowL}`} aria-label="Previous award" onClick={() => setAward((award + awardList.length - 1) % awardList.length)}><Icon name="chevronLeft" size="16px" /></button>
+              <button className={`${styles.arrowDark} ${styles.arrowR}`} aria-label="Next award" onClick={() => setAward((award + 1) % awardList.length)}><Icon name="chevronRight" size="16px" /></button>
             </div>
             <div className={styles.awardCap} key={'c' + award}>
               <div className={styles.trophy}><Icon name="award" size="20px" /></div>
-              <h3>{awards[award][0]}</h3>
-              <p>{awards[award][1]}</p>
+              <h3>{awardNow[0]}</h3>
+              <p>{awardNow[1]}</p>
             </div>
             <div className={styles.thumbs}>
-              {awards.map(([t], i) => (
+              {awardList.map(([t, , src], i) => (
                 <button key={t} aria-label={`Show ${t}`} className={i === award ? styles.thumbOn : ''} onClick={() => setAward(i)}>
-                  <Placeholder label="" className={styles.thumbPh} />
+                  <Placeholder label="" src={src} fit="contain" className={styles.thumbPh} />
                 </button>
               ))}
             </div>
@@ -251,14 +292,14 @@ export default function Home() {
         {/* PRODUCTS */}
         <section id="products" className={`${styles.section} ${styles.gray}`}>
           <div className={styles.container6}>
-            <Reveal><h1 className={styles.pageTitle}>Our Solutions</h1></Reveal>
-            {products.map(([name, count]) => (
+            <Reveal><h1 className={styles.pageTitle}>{cms.solutionsTitle || 'Our Solutions'}</h1></Reveal>
+            {productList.map(({ name, images }) => (
               <Reveal key={name}>
                 <div className={styles.prodBlock}>
                   <h2 className={styles.prodTitle}>{name}</h2>
                   <Slider className={styles.prodSlider} autoplay={5000}>
-                    {Array.from({ length: count }).map((_, i) => (
-                      <div key={i} className={styles.prodSlide}><Placeholder label={`${name} ${i + 1}`} className={styles.phFlat} /></div>
+                    {images.map((src, i) => (
+                      <div key={i} className={styles.prodSlide}><Placeholder label={`${name} ${i + 1}`} src={src} fit="contain" className={styles.phFlat} /></div>
                     ))}
                   </Slider>
                 </div>
@@ -266,8 +307,8 @@ export default function Home() {
             ))}
             <Reveal>
               <div className={styles.prodBlock}>
-                <h2 className={`${styles.prodTitle} ${styles.center}`}>Smart Energy Stations</h2>
-                <div className={`${styles.prodSlider} ${styles.prodSlide}`}><Placeholder label="Smart Energy Station" className={styles.phFlat} /></div>
+                <h2 className={`${styles.prodTitle} ${styles.center}`}>{cms.energyTitle || 'Smart Energy Stations'}</h2>
+                <div className={`${styles.prodSlider} ${styles.prodSlide} ${styles.energyBox}`}><Placeholder label="Smart Energy Station" src={cms.energyImage} fit="contain" className={styles.phFlat} /></div>
               </div>
             </Reveal>
             <Reveal>
@@ -352,9 +393,13 @@ export default function Home() {
         {/* CATEGORY */}
         <section id="category" className={`${styles.section} ${styles.tight}`}>
           <div className={styles.container}>
-            <Reveal><h2 className={styles.catTitle}>Explore Our Categories</h2></Reveal>
+            <Reveal><h2 className={styles.catTitle}>{cms.categoriesTitle || 'Explore Our Categories'}</h2></Reveal>
             <Slider className={styles.catSlider} autoplay={6000}>
-              {categories.map((c) => (
+              {(cms.categoryImages ? cms.categoryImages.map((src, i) => (
+                <div key={src} className={styles.catSlide}>
+                  <div className={`${styles.catImg} ${styles.catImgFull}`}><Placeholder label={`Category ${i + 1}`} src={src} fit="contain" className={styles.phFlat} /></div>
+                </div>
+              )) : categories.map((c) => (
                 <div key={c.name} className={styles.catSlide}>
                   <div className={styles.catImg}><Placeholder label={c.name} className={styles.phFlat} /></div>
                   <div className={styles.catInfo}>
@@ -366,7 +411,7 @@ export default function Home() {
                     <a className={styles.btnGreen} href="#contact">Learn More</a>
                   </div>
                 </div>
-              ))}
+              )))}
             </Slider>
           </div>
         </section>
@@ -377,13 +422,13 @@ export default function Home() {
         {/* GALLERY */}
         <section id="gallery" className={`${styles.section} ${styles.gray}`}>
           <div className={styles.container}>
-            <Reveal><h2 className={styles.galTitle}>Gallery</h2></Reveal>
+            <Reveal><h2 className={styles.galTitle}>{cms.galleryTitle || 'Gallery'}</h2></Reveal>
             <div className={styles.galGrid}>
-              {[0, 1, 2].map((g) => (
+              {(cms.gallery || [0, 1, 2].map(() => Array.from({ length: 5 }))).map((imgs, g) => (
                 <Reveal key={g} delay={g * 100}>
                   <Slider className={styles.galSlider} autoplay={3200 + g * 700} arrows={false}>
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Placeholder key={i} label={`Gallery ${g * 5 + i + 1}`} className={styles.phFlat} />
+                    {imgs.map((src, i) => (
+                      <Placeholder key={i} label={`Gallery ${g * 5 + i + 1}`} src={src} className={styles.phFlat} />
                     ))}
                   </Slider>
                 </Reveal>
@@ -414,16 +459,27 @@ export default function Home() {
                     <button type="button" className={mode === 'whatsapp' ? styles.tOn : ''} onClick={() => setMode('whatsapp')}><Icon name="whatsapp" size="16px" /> WhatsApp</button>
                     <button type="button" className={mode === 'email' ? styles.tOn : ''} onClick={() => setMode('email')}><Icon name="mail" size="16px" /> Email</button>
                   </div>
-                  <div className={styles.fields}>
-                    <input type="text" placeholder="Your Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                  {cState === 'sent' ? (
+                    <div className={styles.tdDone}>
+                      <div className={styles.tdDoneIcon}><Icon name={mode === 'whatsapp' ? 'whatsapp' : 'mail'} size="30px" /></div>
+                      <h3>Message sent!</h3>
+                      <p>Thank you{form.name ? `, ${form.name.split(' ')[0]}` : ''}. Our team will get back to you soon.</p>
+                      <button type="button" className={styles.tdAgain} onClick={() => { setForm({ name: '', phone: '', email: '', msg: '', website: '' }); setCState('idle') }}>Send another</button>
+                    </div>
+                  ) : (
+                  <form className={styles.fields} onSubmit={submit}>
+                    <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className={styles.hp} value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} />
+                    <input type="text" required placeholder="Your Name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
                     {mode === 'whatsapp'
-                      ? <input type="tel" placeholder="Your WhatsApp Number" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
-                      : <input type="email" placeholder="Your Email Address" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />}
-                    <textarea placeholder="How can we help?" value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} />
-                    <button type="button" className={styles.submit} onClick={submit}>
-                      <i className={styles.shine} /><span className={styles.submitIn}><Icon name={mode === 'whatsapp' ? 'whatsapp' : 'mail'} size="18px" />{mode === 'whatsapp' ? 'Send via WhatsApp' : 'Send via Email'}</span>
+                      ? <input type="tel" required placeholder="Your WhatsApp Number" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+                      : <input type="email" required placeholder="Your Email Address" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />}
+                    <textarea required placeholder="How can we help?" value={form.msg} onChange={(e) => setForm({ ...form, msg: e.target.value })} />
+                    <button type="submit" className={styles.submit} disabled={cState === 'sending'}>
+                      <i className={styles.shine} /><span className={styles.submitIn}>{cState === 'sending' ? 'Sending…' : <><Icon name="arrowRight" size="16px" /> Send Message</>}</span>
                     </button>
-                  </div>
+                    {cState === 'error' && <p className={styles.tdErr}>{cError}</p>}
+                  </form>
+                  )}
                 </div>
               </div>
             </div>
@@ -431,7 +487,7 @@ export default function Home() {
         </section>
       </main>
 
-      <Footer />
+      <Footer data={footer} />
     </div>
   )
 }

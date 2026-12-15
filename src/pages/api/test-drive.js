@@ -1,19 +1,11 @@
-import fs from 'node:fs/promises'
-import path from 'node:path'
+import { submitToCms, saveLocal, FORM_IDS } from '@/lib/cmsSubmit'
 
-// Saves each test-drive booking as one JSON line in data/test-drives.jsonl.
-// NOTE: this writes to the server's disk, so it works on your own server / VPS / `next start`.
-// On serverless hosts (e.g. Vercel) the disk is read-only: swap saveBooking() for an email/DB call.
-const FILE = path.join(process.cwd(), 'data', 'test-drives.jsonl')
+// Bookings go into the CMS form "Test Drive Form" (form 2). If the CMS cannot be reached they are
+// saved to data/test-drives.jsonl on this server instead, so a booking is never lost.
 const VEHICLES = ['Electric 2-Wheeler', 'Electric 3-Wheeler', 'Electric Golf Cart']
 const TIMES = ['Morning', 'Afternoon', 'Evening']
 
 const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max)
-
-async function saveBooking(b) {
-  await fs.mkdir(path.dirname(FILE), { recursive: true })
-  await fs.appendFile(FILE, JSON.stringify(b) + '\n', 'utf8')
-}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -40,9 +32,20 @@ export default async function handler(req, res) {
   if (!TIMES.includes(booking.time)) booking.time = 'Morning'
   if (booking.date && !/^\d{4}-\d{2}-\d{2}$/.test(booking.date)) booking.date = ''
 
+  // keys = each CMS field's label in snake_case (the CMS form has no stored options, so we send the readable text)
+  const sent = await submitToCms(FORM_IDS.testDrive, {
+    full_name: booking.name,
+    phone_whatsapp: booking.phone,
+    vehicle: booking.vehicle,
+    preferred_date: booking.date,
+    preferred_time: booking.time,
+    anything_we_should_know_optional: booking.msg,
+  })
+  if (sent) return res.status(200).json({ ok: true, saved: 'cms' })
+
   try {
-    await saveBooking({ ...booking, createdAt: new Date().toISOString() })
-    return res.status(200).json({ ok: true })
+    await saveLocal('test-drives.jsonl', booking)
+    return res.status(200).json({ ok: true, saved: 'local' })
   } catch (e) {
     console.error('test-drive save failed:', e)
     return res.status(500).json({ ok: false, error: 'Could not save your booking. Please call us instead.' })
