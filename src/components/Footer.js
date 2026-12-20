@@ -3,6 +3,9 @@ import Icon from './Icon'
 import BackToTop from './BackToTop'
 import { COMPANY, PHONE, PHONE_RAW, EMAIL, WHATSAPP, FACEBOOK } from './config'
 
+// Floating "Book a Test Drive" / WhatsApp buttons are hidden; set to true to show them again.
+const SHOW_FLOATS = false
+
 const EXPLORE_LINKS = ['/#about', '/#products', '/#gallery', '/after-sales']
 const EXPLORE_DEFAULT = ['About Us', 'Our Products', 'Gallery', 'After-sales Service']
 const PLACES_DEFAULT = [
@@ -71,14 +74,20 @@ export default function Footer({ data = {} }) {
         </div>
       </footer>
       <BackToTop />
+      {SHOW_FLOATS && (
       <div className={styles.floatStack}>
-        <a className={`${styles.float} ${styles.floatTd}`} href="/#test-drive" aria-label="Book a Test Drive">
-          <span className={`${styles.floatPulse} ${styles.floatPulseTd}`} /><Icon name="rickshaw" size="30px" />Book a Test Drive
+        <a className={`${styles.fab} ${styles.fabTd}`} href="/#test-drive" aria-label="Book a Test Drive">
+          <span className={styles.fabIc}><i className={styles.fabRing} /><Icon name="rickshaw" size="24px" /></span>
+          <span className={styles.fabTx}><small>Feel the ride</small><b>Book a Test Drive</b></span>
+          <span className={styles.fabGo}><Icon name="arrowRight" size="12px" /></span>
         </a>
-        <a className={styles.float} href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-          <span className={styles.floatPulse} /><Icon name="whatsapp" size="30px" />Need Help? Chat with us
+        <a className={`${styles.fab} ${styles.fabWa}`} href={WHATSAPP} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+          <span className={styles.fabIc}><i className={styles.fabRing} /><Icon name="whatsapp" size="24px" /></span>
+          <span className={styles.fabTx}><small>Need help?</small><b>Chat with us</b></span>
+          <span className={styles.fabGo}><Icon name="arrowRight" size="12px" /></span>
         </a>
       </div>
+      )}
     </>
   )
 }

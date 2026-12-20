@@ -20,7 +20,6 @@ export default function Pricing({ image }) {
         <div className={styles.priceGrid}>
           <Reveal className={styles.priceImg}>
             <Placeholder label="Vehicle image" src={image} className={styles.priceImgIn} />
-            <span className={styles.priceBadge}>Illustrative vehicle image</span>
           </Reveal>
           <Reveal delay={120} className={styles.priceCard}>
             <div className={styles.priceHead}><h3>Price breakdown</h3><span>BDT</span></div>

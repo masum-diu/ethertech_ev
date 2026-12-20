@@ -11,6 +11,7 @@ import HowItWorks from '@/components/HowItWorks'
 import Icon from '@/components/Icon'
 import Features from '@/components/Features'
 import AfterSalesBanner from '@/components/AfterSalesBanner'
+import GallerySlider from '@/components/GallerySlider'
 import Pricing from '@/components/Pricing'
 import Dealership from '@/components/Dealership'
 import useHeroEffects from '@/components/useHeroEffects'
@@ -85,6 +86,8 @@ export default function Home({ cms = {}, footer = {} }) {
     }
   }
   const [form, setForm] = useState({ name: '', phone: '', email: '', msg: '', website: '' })
+  // one slider: every distinct gallery image from the CMS (the CMS repeats the same set in each slider)
+  const galleryImages = cms.gallery ? [...new Set(cms.gallery.flat())] : Array.from({ length: 6 })
   const productList = cms.products || products.map(([name, count]) => ({ name, images: Array.from({ length: count }) }))
   const awardList = cms.awardImages
     ? cms.awardImages.map((src, i) => [awards[i]?.[0] || 'Award', awards[i]?.[1] || '', src])
@@ -457,17 +460,7 @@ export default function Home({ cms = {}, footer = {} }) {
         <section id="gallery" className={`${styles.section} ${styles.gray}`}>
           <div className={styles.container}>
             <Reveal><h2 className={styles.galTitle}>{cms.galleryTitle || 'Gallery'}</h2></Reveal>
-            <div className={styles.galGrid}>
-              {(cms.gallery || [0, 1, 2].map(() => Array.from({ length: 5 }))).map((imgs, g) => (
-                <Reveal key={g} delay={g * 100}>
-                  <Slider className={styles.galSlider} autoplay={3200 + g * 700} arrows={false}>
-                    {imgs.map((src, i) => (
-                      <Placeholder key={i} label={`Gallery ${g * 5 + i + 1}`} src={src} className={styles.phFlat} />
-                    ))}
-                  </Slider>
-                </Reveal>
-              ))}
-            </div>
+            <GallerySlider images={galleryImages} />
           </div>
         </section>
 

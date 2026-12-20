@@ -790,3 +790,65 @@
   .nav > a { padding: 13px 18px; font-size: 15px; }
   .nav > .navMobileOnly { display: block; }
 }
+
+/* Navbar, after-sales banner and footer content = same width as the page body (1232px) */
+.headerInner, .headerInner.compact, .asInner, .footerInner, .footerBottom { max-width: 80rem; }
+
+/* ---------- Floating action buttons ---------- */
+.fab { position: relative; display: flex; align-items: center; gap: 12px; padding: 7px 14px 7px 7px; border-radius: 18px; text-decoration: none; transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; animation: fabIn .7s cubic-bezier(.2,.8,.2,1) both; }
+.fab:nth-child(2) { animation-delay: .15s; }
+.fab:hover { transform: translateX(-6px); }
+.fabIc { position: relative; flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; }
+.fabRing { position: absolute; inset: 0; border-radius: 14px; background: inherit; opacity: .55; animation: ping 2.2s infinite; z-index: -1; }
+.fabTx { display: flex; flex-direction: column; line-height: 1.15; }
+.fabTx small { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+.fabTx b { font-size: 15px; font-weight: 700; margin-top: 2px; white-space: nowrap; }
+.fabGo { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; margin-left: 2px; transition: transform .3s, background .3s; }
+.fab:hover .fabGo { transform: translateX(3px); }
+.fabTd { background: linear-gradient(135deg, #1d2128, #181b20); color: #fff; border: 1px solid rgba(252,184,19,.45); box-shadow: 0 14px 30px rgba(24,27,32,.35); }
+.fabTd .fabIc { background: linear-gradient(135deg, #fcb813, #f59e0b); color: #181b20; }
+.fabTd .fabGo { background: rgba(252,184,19,.18); color: #fcb813; }
+.fabTd:hover { box-shadow: 0 18px 38px rgba(24,27,32,.45), 0 0 0 4px rgba(252,184,19,.2); }
+.fabWa { background: #fff; color: #181b20; border: 1px solid #e6e8ea; box-shadow: 0 14px 30px rgba(24,27,32,.16); }
+.fabWa .fabIc { background: #25d366; color: #fff; }
+.fabWa .fabGo { background: #e9fbef; color: #16a34a; }
+.fabWa:hover { box-shadow: 0 18px 38px rgba(24,27,32,.22), 0 0 0 4px rgba(37,211,102,.2); }
+@keyframes fabIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+@media (max-width: 560px) {
+  .fabTx, .fabGo { display: none; }
+  .fab { padding: 6px; border-radius: 18px; }
+  .fabIc { width: 48px; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .fab, .fabRing { animation: none; } }
+
+/* mobile: navbar / banner / footer content edges = body edges */
+@media (max-width: 560px) {
+  .headerInner, .headerInner.compact, .asInner, .footerInner, .footerBottom { padding-left: 14px; padding-right: 14px; }
+}
+
+/* ---------- Gallery: one slider, 3 pictures at a time ---------- */
+.gs { --gap: 24px; --slideW: calc((100% - var(--gap) * (var(--pv) - 1)) / var(--pv)); position: relative; }
+.gsViewport { overflow: hidden; padding: 6px 4px 22px; margin: -6px -4px -22px; }
+.gsTrack { display: flex; gap: var(--gap); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.gsSlide { flex: 0 0 var(--slideW); aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,.12); transition: transform .3s, box-shadow .3s; }
+.gsSlide:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(0,0,0,.18); }
+.gsDots { display: flex; justify-content: center; gap: 8px; margin-top: 30px; }
+.gsDots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; background: #d1d5db; cursor: pointer; transition: all .3s; }
+.gsDots button.dotOn { width: 26px; background: var(--green); }
+@media (max-width: 560px) { .gs { --gap: 14px; } }
+
+/* Vehicle Features: the highlight (first card's yellow) follows the hovered card */
+.featCard, .featIc { transition: transform .3s, box-shadow .3s, border-color .3s, background .3s; }
+.featCard:hover { background: #fff8e6; border-color: #f7dd91; }
+.featCard:hover .featIc { background: var(--green); }
+@media (hover: hover) {
+  .featGrid:hover .featHot:not(:hover) { background: #fafaf8; border-color: #ececea; }
+  .featGrid:hover .featHot:not(:hover) .featIc { background: #fff0c8; }
+}
+.priceGrid { grid-template-columns: minmax(0, 1.33fr) minmax(0, 1fr); }
+@media (max-width: 900px) { .priceGrid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Price breakdown: the highlight (first row's yellow) follows the hovered row */
+.priceRow { transition: background .3s, transform .3s, box-shadow .3s; }
+.priceRow:hover { background: #fff2cf; transform: translateY(-2px); box-shadow: 0 10px 22px rgba(252,184,19,.18); }
+@media (hover: hover) { .priceCard:hover .priceRowHot:not(:hover) { background: #f5f5f3; } }
