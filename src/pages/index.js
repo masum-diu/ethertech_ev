@@ -9,10 +9,17 @@ import ParticleCanvas from '@/components/ParticleCanvas'
 import Tilt from '@/components/Tilt'
 import HowItWorks from '@/components/HowItWorks'
 import Icon from '@/components/Icon'
+import Features from '@/components/Features'
+import AfterSalesBanner from '@/components/AfterSalesBanner'
+import Pricing from '@/components/Pricing'
+import Dealership from '@/components/Dealership'
 import useHeroEffects from '@/components/useHeroEffects'
 import Reveal, { Counter } from '@/components/Reveal'
 import { COMPANY, PHONE, PHONE_RAW, EMAIL } from '@/components/config'
 import { fetchPage, pickHome, fetchFooter } from '@/lib/cms'
+
+const SHOW = { extras: false, energy: false } // false = hidden (code kept)
+const HIDDEN_PRODUCTS = ['Battery Swap Cabinet', 'Electric Motor Cycle']
 
 const products = [
   ['Electric Tricycle', 3],
@@ -197,26 +204,11 @@ export default function Home({ cms = {}, footer = {} }) {
           </div>
         </section>
 
-        {/* CLIENTS */}
-        <section id="clients" className={`${styles.section} ${styles.gray}`}>
-          <div className={`${styles.container} ${styles.center}`}>
-            <Reveal><h3 className={styles.h3c}>{cms.clientsTitle || 'Clients & Partners'}</h3></Reveal>
-            <div className={`${styles.clientGrid} ${cms.clientImages ? styles.clientGridFlex : ''}`}>
-              {cms.clientImages
-                ? cms.clientImages.map((src, i) => (
-                  <Reveal key={src} delay={i * 80}>
-                    <div className={styles.clientDot}><img src={src} alt={`Client ${i + 1}`} loading="lazy" className={styles.clientImg} /></div>
-                  </Reveal>
-                ))
-                : Array.from({ length: 18 }).map((_, i) => (
-                  <Reveal key={i} delay={(i % 6) * 60}>
-                    <div className={styles.clientDot}>Logo {i + 1}</div>
-                  </Reveal>
-                ))}
-            </div>
-          </div>
-        </section>
+        <Features />
 
+        {/* Sections kept in the code but hidden to match the approved design */}
+        {SHOW.extras && (
+        <>
         {/* DISTRIBUTOR */}
         <section id="distributor" className={styles.section}>
           <div className={styles.container}>
@@ -289,11 +281,14 @@ export default function Home({ cms = {}, footer = {} }) {
           </div>
         </section>
 
+        </>
+        )}
+
         {/* PRODUCTS */}
         <section id="products" className={`${styles.section} ${styles.gray}`}>
           <div className={styles.container6}>
             <Reveal><h1 className={styles.pageTitle}>{cms.solutionsTitle || 'Our Solutions'}</h1></Reveal>
-            {productList.map(({ name, images }) => (
+            {productList.filter((p) => !HIDDEN_PRODUCTS.includes(p.name)).map(({ name, images }) => (
               <Reveal key={name}>
                 <div className={styles.prodBlock}>
                   <h2 className={styles.prodTitle}>{name}</h2>
@@ -305,6 +300,8 @@ export default function Home({ cms = {}, footer = {} }) {
                 </div>
               </Reveal>
             ))}
+            {SHOW.energy && (
+            <>
             <Reveal>
               <div className={styles.prodBlock}>
                 <h2 className={`${styles.prodTitle} ${styles.center}`}>{cms.energyTitle || 'Smart Energy Stations'}</h2>
@@ -324,6 +321,36 @@ export default function Home({ cms = {}, footer = {} }) {
                 </div>
               </div>
             </Reveal>
+            </>
+            )}
+          </div>
+        </section>
+
+        <AfterSalesBanner />
+
+        {/* CLIENTS */}
+        <section id="clients" className={`${styles.section} ${styles.gray}`}>
+          <div className={`${styles.container} ${styles.center}`}>
+            <Reveal><h3 className={styles.h3c}>{cms.clientsTitle || 'Clients & Partners'}</h3></Reveal>
+            <div className={`${styles.clientGrid} ${cms.clientImages ? styles.clientGridFlex : ''}`}>
+              {cms.clientImages
+                ? cms.clientImages.map((src, i) => (
+                  <Reveal key={src} delay={i * 80}>
+                    <div className={styles.clientDot}><img src={src} alt={`Client ${i + 1}`} loading="lazy" className={styles.clientImg} /></div>
+                  </Reveal>
+                ))
+                : Array.from({ length: 18 }).map((_, i) => (
+                  <Reveal key={i} delay={(i % 6) * 60}>
+                    <div className={styles.clientDot}>Logo {i + 1}</div>
+                  </Reveal>
+                ))}
+            </div>
+          </div>
+        </section>
+
+        {/* TEST DRIVE */}
+        <section className={`${styles.section} ${styles.tdSection}`}>
+          <div className={styles.container6}>
             <Reveal>
               <form id="test-drive" className={styles.tdCard} onSubmit={submitTd}>
                 <div className={styles.tdLeft}>
@@ -390,7 +417,12 @@ export default function Home({ cms = {}, footer = {} }) {
           </div>
         </section>
 
-        {/* CATEGORY */}
+        <Pricing />
+        <Dealership />
+
+        {SHOW.extras && (
+        <>
+
         <section id="category" className={`${styles.section} ${styles.tight}`}>
           <div className={styles.container}>
             <Reveal><h2 className={styles.catTitle}>{cms.categoriesTitle || 'Explore Our Categories'}</h2></Reveal>
@@ -419,6 +451,8 @@ export default function Home({ cms = {}, footer = {} }) {
         {/* HOW IT WORKS */}
         <HowItWorks />
 
+        </>
+        )}
         {/* GALLERY */}
         <section id="gallery" className={`${styles.section} ${styles.gray}`}>
           <div className={styles.container}>

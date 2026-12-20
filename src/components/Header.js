@@ -1,21 +1,45 @@
 import { useEffect, useState } from 'react'
+import { useRouter } from 'next/router'
 import styles from '@/styles/Home.module.css'
 import Tilt from './Tilt'
 import Icon from './Icon'
-import { COMPANY, PHONE, PHONE_RAW, EMAIL } from './config'
+import { COMPANY } from './config'
 
 const nav = [
-  ['Home', '/'],
-  ['About', '/#about'],
-  ['Products', '/#products'],
-  ['Category', '/#category'],
-  ['Gallery', '/#gallery'],
+  ['Home', '/', 'home'],
+  ['About', '/#about', 'about'],
+  ['Solutions', '/#products', 'products'],
+  ['Service', '/after-sales', null],
+  ['Schedule a Ride', '/#test-drive', 'test-drive'],
+  ['Pricing', '/#pricing', 'pricing'],
+  ['Dealership', '/#dealer', 'dealer'],
+  ['Gallery', '/#gallery', 'gallery'],
 ]
 
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [svc, setSvc] = useState(false)
+  const [active, setActive] = useState('Home')
+  const router = useRouter()
+  const onHome = router.pathname === '/'
+
+  // Scroll spy: highlight the link of the section currently in view.
+  useEffect(() => {
+    if (!onHome) { setActive('Service'); return }
+    const map = nav.filter((n) => n[2]).map((n) => [n[2], n[0]])
+    const on = () => {
+      const y = window.scrollY + 140
+      let cur = 'Home'
+      for (const [id, label] of map) {
+        const el = document.getElementById(id)
+        if (el && el.getBoundingClientRect().top + window.scrollY <= y) cur = label
+      }
+      setActive(cur)
+    }
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [onHome])
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24)
@@ -24,7 +48,7 @@ export default function Header() {
     return () => window.removeEventListener('scroll', on)
   }, [])
 
-  const close = () => { setOpen(false); setSvc(false) }
+  const close = () => { setOpen(false);  }
 
   return (
     <header className={styles.header}>
@@ -34,30 +58,18 @@ export default function Header() {
 
         <nav className={`${styles.nav} ${open ? styles.navOpen : ''}`}>
           {nav.map(([label, href]) => (
-            <a key={label} href={href} onClick={close}>{label}</a>
+            <a key={label} href={href} onClick={close} className={active === label ? styles.navActive : ''}>{label}</a>
           ))}
-          <div className={styles.dropWrap}>
-            <button className={styles.dropBtn} onClick={() => setSvc(!svc)} aria-expanded={svc}>
-              Service <Icon name="chevronDown" className={styles.caret} size="10px" />
-            </button>
-            <div className={`${styles.dropMenu} ${svc ? styles.dropShow : ''}`}>
-              <a href="/after-sales" onClick={close}>After-sales Service</a>
-              <a href="/after-sales#faq" onClick={close}>FAQ</a>
-            </div>
-          </div>
           <a href="/#contact" onClick={close} className={styles.navMobileOnly}>Contact Us</a>
         </nav>
 
         <div className={styles.headerRight}>
-          <a className={`${styles.btn} ${styles.btnSm}`} href="/#contact">Contact Us</a>
-          <span className={styles.vline} />
-          <div className={styles.contactMini}>
-            <a href={`tel:${PHONE_RAW}`}><i><Icon name="phone" size="10px" /></i><span><small>Call us</small>{PHONE}</span></a>
-            <a href={`mailto:${EMAIL}`}><i><Icon name="mail" size="10px" /></i><span><small>Email</small>{EMAIL}</span></a>
-          </div>
+          <a className={`${styles.btn} ${styles.btnSm} ${styles.navCta}`} href="/#contact">Contact Us</a>
         </div>
 
-        <button className={styles.burger} aria-label="Menu" onClick={() => setOpen(!open)}><Icon name={open ? 'x' : 'bars'} size="22px" /></button>
+        <button className={styles.burger} aria-label="Menu" onClick={() => setOpen(!open)}>{open
+          ? <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          : <Icon name="bars" size="22px" />}</button>
       </div>
     </header>
   )

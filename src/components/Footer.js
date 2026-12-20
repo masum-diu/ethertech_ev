@@ -22,14 +22,12 @@ export default function Footer({ data = {} }) {
     <>
       <footer className={styles.footer}>
         <div className={styles.footerBar} />
-        <div className={styles.blobA} /><div className={styles.blobB} />
+        
         <div className={styles.footerInner}>
           <div className={styles.footerCol5}>
             <a href="/" className={styles.logo}><img src={data.logo || '/logo.png'} alt={COMPANY} className={`${styles.logoImg} ${styles.logoImgLight}`} /></a>
-            <div className={styles.quote}>
-              <span className={styles.quoteBar} />
-              <span className={styles.quoteMark}>”</span>
-              <p>
+            <div className={styles.fAbout}>
+                <p>
                 {data.about
                   ? data.about.split(HIGHLIGHT).map((t, k) => (k % 2 ? <b key={k}>{t}</b> : t))
                   : <>
@@ -39,18 +37,13 @@ export default function Footer({ data = {} }) {
                   </>}
               </p>
             </div>
-            <div className={styles.socials}>
-              <a href={FACEBOOK} aria-label="Facebook" target="_blank" rel="noopener noreferrer"><Icon name="facebook" size="20px" /></a>
-              <a href={WHATSAPP} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" className={styles.sWa}><Icon name="whatsapp" size="20px" /></a>
-              <a href={`mailto:${email}`} aria-label="Email" className={styles.sMail}><Icon name="mail" size="20px" /></a>
-            </div>
           </div>
 
           <div className={styles.footerCol3}>
             <h4>{data.exploreTitle || 'Explore'}</h4>
             <ul>
               {explore.map((l, i) => [l, EXPLORE_LINKS[i] || '/#home']).map(([l, h]) => (
-                <li key={l}><a className={styles.flink} href={h}><Icon name="arrowRight" size="14px" /><span>{l}</span></a></li>
+                <li key={l}><a className={styles.flink} href={h}>{l}</a></li>
               ))}
             </ul>
           </div>
@@ -60,8 +53,17 @@ export default function Footer({ data = {} }) {
             {places.map((pl) => (
               <div key={pl.title} className={styles.addr}><Icon name="pin" size="16px" className={styles.addrPin} /><div><b>{pl.title}</b>{pl.text && <p>{pl.text}</p>}</div></div>
             ))}
+          </div>
+
+          <div className={styles.footerCol4}>
+            <h4>Get in touch</h4>
             <a className={styles.fcontact} href={`tel:${phoneRaw}`}><Icon name="phone" size="14px" />{phone}</a>
             <a className={styles.fcontact} href={`mailto:${email}`}><Icon name="mail" size="14px" />{email}</a>
+            <div className={styles.socials}>
+              <a href={FACEBOOK} aria-label="Facebook" target="_blank" rel="noopener noreferrer"><Icon name="facebook" size="20px" /></a>
+              <a href={WHATSAPP} aria-label="WhatsApp" target="_blank" rel="noopener noreferrer" className={styles.sWa}><Icon name="whatsapp" size="20px" /></a>
+              <a href={`mailto:${email}`} aria-label="Email" className={styles.sMail}><Icon name="mail" size="20px" /></a>
+            </div>
           </div>
         </div>
         <div className={styles.footerBottom}>
