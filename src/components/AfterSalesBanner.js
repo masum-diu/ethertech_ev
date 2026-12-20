@@ -2,7 +2,7 @@ import styles from '@/styles/Home.module.css'
 import Placeholder from './Placeholder'
 
 // Placeholders until the real service contacts are supplied.
-export default function AfterSalesBanner({ phone = '[Service phone number]', email = '[Service email address]', image }) {
+export default function AfterSalesBanner({ phone = '[Service phone number]', email = '[Service email address]', image = "/service.jpg" }) {
   return (
     <section className={styles.asBanner}>
       <div className={styles.asPhoto}><Placeholder label="Service photo" src={image} className={styles.asPh} /></div>

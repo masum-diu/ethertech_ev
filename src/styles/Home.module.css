@@ -852,3 +852,55 @@
 .priceRow { transition: background .3s, transform .3s, box-shadow .3s; }
 .priceRow:hover { background: #fff2cf; transform: translateY(-2px); box-shadow: 0 10px 22px rgba(252,184,19,.18); }
 @media (hover: hover) { .priceCard:hover .priceRowHot:not(:hover) { background: #f5f5f3; } }
+
+/* ---------- Standard section spacing ----------
+   one rhythm everywhere: 64px above + below each section (44px tablet, 36px phone),
+   40px between a section title and its content */
+.section, .tight, .tdSection { padding-top: 64px; padding-bottom: 64px; }
+.contactSec { padding-top: 64px; padding-bottom: 64px; }
+.dealerSec { margin-top: 0; padding-bottom: 64px; }
+.dealerWrap { padding-top: 64px; }
+.dealerBand { height: 340px; }
+.h3c, .pageTitle, .pageTitle2, .galTitle { margin-bottom: 40px; }
+.prodBlock { margin-bottom: 48px; }
+.container6 > *:last-child > .prodBlock { margin-bottom: 0; }
+.priceGrid, .featGrid { margin-top: 32px; }
+.asInner { padding-top: 56px; padding-bottom: 52px; }
+@media (max-width: 860px) {
+  .section, .tight, .tdSection, .contactSec { padding-top: 48px; padding-bottom: 48px; }
+  .dealerSec { padding-bottom: 48px; } .dealerWrap { padding-top: 48px; }
+  .h3c, .pageTitle, .pageTitle2, .galTitle { margin-bottom: 32px; }
+  .prodBlock { margin-bottom: 36px; }
+  .asInner { padding-top: 44px; padding-bottom: 40px; }
+}
+@media (max-width: 560px) {
+  .section, .tight, .tdSection, .contactSec { padding-top: 40px; padding-bottom: 40px; }
+  .dealerSec { padding-bottom: 40px; } .dealerWrap { padding-top: 40px; }
+  .h3c, .pageTitle, .pageTitle2, .galTitle { margin-bottom: 26px; }
+  .prodBlock { margin-bottom: 28px; }
+}
+.eyebrowLine { line-height: 1; display: flex; width: fit-content; }
+
+/* Dealership card: states match the approved design */
+.dealerBody { display: grid; gap: 16px; align-content: start; min-height: 230px; }
+.dealerBody h3 { margin-top: 10px; }
+.dealerFoot { justify-content: space-between; align-items: center; }
+.dealerBack { display: inline-flex; align-items: center; gap: 6px; color: var(--dark); }
+.dealerDone { display: grid; gap: 10px; align-content: center; min-height: 230px; }
+.dealerDone h3 { margin-top: 6px; font-size: 32px; }
+.dealerDone p { color: #4b5563; }
+.dealerCheck { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; background: #fff0c8; color: #5b4a10; }
+@media (max-width: 560px) { .dealerBody, .dealerDone { min-height: 0; } }
+/* After-sales banner photo: same crop/placement as the design */
+.asPhoto { width: 56%; }
+.asPh img { object-position: right center; }
+.asShade { background: linear-gradient(90deg, #14171c 0%, #14171c 44%, rgba(20,23,28,.0) 64%); }
+@media (max-width: 700px) { .asPhoto { width: 100%; opacity: .4; } .asShade { background: rgba(20,23,28,.55); } }
+.asInner p { max-width: 34rem; font-size: 17px; }
+
+/* Navbar "Contact Us" button: solid yellow, dark text (as in the design) */
+.header .navCta { background: var(--green); color: var(--dark); border-radius: 24px; padding: 15px 28px; font-size: 15px; font-weight: 700; line-height: 1; box-shadow: none; transition: transform .25s, box-shadow .25s, background .25s; }
+.header .navCta:hover { background: #ffc72c; transform: translateY(-2px); box-shadow: 0 10px 22px rgba(252,184,19,.4); }
+.header .navCta:active { transform: translateY(0); }
+.header .navCta .shine { display: none; }
+.nav > .navMobileOnly { font-weight: 700; }

@@ -3,7 +3,7 @@ import styles from '@/styles/Home.module.css'
 import Reveal from './Reveal'
 import Icon from './Icon'
 
-const EMPTY = { name: '', phone: '', email: '', business: '', city: '', experience: 'New to the industry', msg: '', website: '' }
+const EMPTY = { name: '', phone: '', email: '', business: '', interest: '', district: '', city: '', website: '' }
 
 export default function Dealership() {
   const [step, setStep] = useState(1)
@@ -22,7 +22,7 @@ export default function Dealership() {
   const submit = async (e) => {
     e.preventDefault()
     if (state === 'sending') return
-    if (f.city.trim().length < 2) return setErr('Please tell us where you would like to operate.')
+    if (f.district.trim().length < 2) return setErr('Please enter your district.')
     setState('sending'); setErr('')
     try {
       const r = await fetch('/api/dealer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(f) })
@@ -42,18 +42,18 @@ export default function Dealership() {
           <p>Tell us about yourself and where you’d like to operate a dealership.</p>
         </Reveal>
         <Reveal delay={100}>
-          {state === 'sent' ? (
-            <div className={`${styles.dealerCard} ${styles.tdDone}`}>
-              <div className={styles.tdDoneIcon}><Icon name="award" size="30px" /></div>
-              <h3>Application received!</h3>
-              <p>Thank you, {f.name.split(' ')[0]}. Our team will contact you about the dealership soon.</p>
-            </div>
-          ) : (
-            <form className={styles.dealerCard} onSubmit={step === 1 ? next : submit} noValidate>
-              <div className={styles.dealerTop}><b>Dealership application</b><b className={styles.dealerStep}>{step} / 2</b></div>
-              <div className={styles.dealerBar}><i className={step >= 1 ? styles.on : ''} /><i className={step >= 2 ? styles.on : ''} /></div>
-              <input type="text" name="website" value={f.website} onChange={set('website')} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', opacity: 0 }} />
-              {step === 1 ? (
+          <form className={styles.dealerCard} onSubmit={step === 1 ? next : submit} noValidate>
+            <div className={styles.dealerTop}><b>Dealership application</b><b className={styles.dealerStep}>{state === 'sent' ? 'Complete' : `${step} / 2`}</b></div>
+            <div className={styles.dealerBar}><i className={styles.on} /><i className={step >= 2 || state === 'sent' ? styles.on : ''} /></div>
+            <input type="text" name="website" value={f.website} onChange={set('website')} tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', opacity: 0 }} />
+            <div className={styles.dealerBody}>
+              {state === 'sent' ? (
+                <div className={styles.dealerDone}>
+                  <span className={styles.dealerCheck}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+                  <h3>Application received</h3>
+                  <p>Thank you, {f.name.split(' ')[0]}. Our team will contact you about the dealership soon.</p>
+                </div>
+              ) : step === 1 ? (
                 <>
                   <h3>Contact details</h3>
                   <p className={styles.dealerSub}>Who should we contact about the dealership?</p>
@@ -65,29 +65,33 @@ export default function Dealership() {
                 </>
               ) : (
                 <>
-                  <h3>Dealership details</h3>
-                  <p className={styles.dealerSub}>Where and how would you like to operate?</p>
+                  <h3>Business details</h3>
+                  <p className={styles.dealerSub}>Where do you plan to operate?</p>
                   <div className={styles.dealerRow}>
-                    <label className={styles.tdField}><span>City / area</span><input value={f.city} onChange={set('city')} placeholder="e.g. Dhaka, Gazipur" /></label>
-                    <label className={styles.tdField}><span>Business name (optional)</span><input value={f.business} onChange={set('business')} placeholder="Your company" /></label>
+                    <label className={styles.tdField}><span>Business or showroom name</span><input value={f.business} onChange={set('business')} placeholder="Enter your business name" /></label>
+                    <label className={styles.tdField}><span>Dealership interest</span><input value={f.interest} onChange={set('interest')} placeholder="e.g. Electric three-wheelers" /></label>
                   </div>
-                  <label className={styles.tdField}><span>Experience</span>
-                    <select value={f.experience} onChange={set('experience')}>
-                      <option>New to the industry</option><option>1–3 years in vehicles / retail</option><option>3+ years in vehicles / retail</option>
-                    </select>
-                  </label>
-                  <label className={styles.tdField}><span>Anything we should know (optional)</span><textarea value={f.msg} onChange={set('msg')} placeholder="Showroom space, investment plan…" /></label>
+                  <div className={styles.dealerRow}>
+                    <label className={styles.tdField}><span>District</span><input value={f.district} onChange={set('district')} placeholder="Enter your district" /></label>
+                    <label className={styles.tdField}><span>City or upazila</span><input value={f.city} onChange={set('city')} placeholder="Enter your city or upazila" /></label>
+                  </div>
                 </>
               )}
-              {err && <div className={styles.tdErr} role="alert">{err}</div>}
-              <div className={styles.dealerFoot}>
-                {step === 2 && <button type="button" className={styles.dealerBack} onClick={() => { setStep(1); setErr('') }}>Back</button>}
-                <button type="submit" className={styles.dealerBtn} disabled={state === 'sending'}>
-                  {step === 1 ? 'Continue' : state === 'sending' ? 'Sending…' : 'Submit application'} <Icon name="arrowRight" size="13px" />
-                </button>
-              </div>
-            </form>
-          )}
+            </div>
+            {err && <div className={styles.tdErr} role="alert">{err}</div>}
+            <div className={styles.dealerFoot}>
+              {state === 'sent' ? (
+                <button type="button" className={styles.dealerBack} onClick={() => { setF(EMPTY); setStep(1); setState('idle'); setErr('') }}>Start over</button>
+              ) : (
+                <>
+                  {step === 2 ? <button type="button" className={styles.dealerBack} onClick={() => { setStep(1); setErr('') }}>← Back</button> : <span />}
+                  <button type="submit" className={styles.dealerBtn} disabled={state === 'sending'}>
+                    {step === 1 ? <>Continue <Icon name="arrowRight" size="13px" /></> : state === 'sending' ? 'Sending…' : 'Submit application'}
+                  </button>
+                </>
+              )}
+            </div>
+          </form>
         </Reveal>
         <p className={styles.dealerNote}>For existing businesses and prospective dealers.</p>
       </div>

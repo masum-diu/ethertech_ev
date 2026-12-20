@@ -12,12 +12,12 @@ export default async function handler(req, res) {
   if (clean(b.website, 50)) return res.status(200).json({ ok: true }) // honeypot
   const d = {
     name: clean(b.name, 80), phone: clean(b.phone, 20), email: clean(b.email, 120),
-    business: clean(b.business, 120), city: clean(b.city, 80), experience: clean(b.experience, 60), message: clean(b.msg, 1000),
+    business: clean(b.business, 120), interest: clean(b.interest, 120), district: clean(b.district, 80), city: clean(b.city, 80),
   }
   if (d.name.length < 2) return res.status(400).json({ ok: false, error: 'Please enter your name.' })
   if (!/^\+?[0-9\s-]{7,15}$/.test(d.phone)) return res.status(400).json({ ok: false, error: 'Please enter a valid mobile number.' })
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' })
-  if (d.city.length < 2) return res.status(400).json({ ok: false, error: 'Please tell us where you would like to operate.' })
+  if (d.district.length < 2) return res.status(400).json({ ok: false, error: 'Please enter your district.' })
   try {
     await saveLocal('dealers.jsonl', d)
     return res.status(200).json({ ok: true, saved: 'local' })
