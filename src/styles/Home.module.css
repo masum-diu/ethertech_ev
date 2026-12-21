@@ -907,3 +907,115 @@
 
 /* Pricing follows the Test Drive card on the same white background: tighter top space */
 .section.priceSec { padding-top: 16px; }
+
+/* ---------- Mobile polish ---------- */
+@media (max-width: 860px) {
+  .prodSlide { padding: 24px; }
+  .justify { text-align: left; }
+}
+@media (max-width: 560px) {
+  .prodSlider, .prodSlider.energyBox { height: auto; aspect-ratio: 3 / 2; border-radius: 22px; }
+  .prodSlide { padding: 10px 10px 26px; }
+  .prodSlider .arrow { width: 32px; height: 32px; }
+  .prodSlider .arrowL { left: 4px; } .prodSlider .arrowR { right: 4px; }
+  .clientGridFlex { gap: 12px; flex-wrap: nowrap; }
+  .clientDot { width: 96px; height: 96px; flex: none; }
+  .clientImg { padding: 14px; }
+  .tdCard { padding: 22px 16px; }
+  .contactCard { width: calc(100% - 0px); }
+}
+@media (max-width: 360px) {
+  .clientDot { width: 84px; height: 84px; }
+  .clientGridFlex { gap: 8px; }
+  .dealerCard { padding: 20px 14px; }
+  .dealerCard h3 { font-size: 26px; }
+}
+@media (max-width: 560px) { .prodSlider .arrow { display: none; } } /* swipe + dots on phones; arrows covered the picture */
+
+/* ---------- One title scale for every section heading ---------- */
+.pageTitle, .pageTitle2, .h3c, .galTitle, .secTitle, .bigTitle, .asInner h2, .contactLeft h2, .tdLeft h2, .dealerCard h3 {
+  font-size: 44px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em;
+}
+.tdLeft h2 { font-size: 36px; }
+.dealerCard h3 { font-size: 30px; }
+.prodTitle { font-weight: 700; }
+@media (max-width: 860px) {
+  .pageTitle, .pageTitle2, .h3c, .galTitle, .secTitle, .bigTitle, .asInner h2, .contactLeft h2 { font-size: 36px; }
+  .tdLeft h2 { font-size: 30px; }
+}
+@media (max-width: 560px) {
+  .pageTitle, .pageTitle2, .h3c, .galTitle, .secTitle, .bigTitle, .asInner h2, .contactLeft h2 { font-size: 30px; }
+  .tdLeft h2 { font-size: 26px; }
+  .dealerCard h3 { font-size: 24px; }
+  .prodTitle { font-size: 22px; }
+}
+
+/* Phones: long section titles stay on one line */
+@media (min-width: 361px) and (max-width: 560px) {
+  .secTitle, .contactLeft h2 { font-size: clamp(19px, 5.5vw, 28px); white-space: nowrap; letter-spacing: -.03em; }
+}
+@media (max-width: 560px) { .secTitle.priceTitle { font-size: clamp(17px, 5.6vw, 28px); white-space: nowrap; letter-spacing: -.03em; } }
+
+/* ---------- Same title size in every section ---------- */
+.pageTitle, .pageTitle2, .h3c, .galTitle, .secTitle, .bigTitle, .asInner h2, .contactLeft h2, .tdLeft h2 { font-size: 44px; }
+@media (max-width: 860px) {
+  .pageTitle, .pageTitle2, .h3c, .galTitle, .secTitle, .bigTitle, .asInner h2, .contactLeft h2, .tdLeft h2 { font-size: 36px; }
+}
+@media (max-width: 560px) {
+  .pageTitle, .pageTitle2, .h3c, .galTitle, .secTitle, .bigTitle, .asInner h2, .contactLeft h2, .tdLeft h2, .secTitle.priceTitle { font-size: clamp(18px, 5.6vw, 28px); letter-spacing: -.03em; }
+}
+
+/* About: no extra frame padding, so its top/bottom gaps equal every other section */
+.frame { padding: 0; }
+.frameBack { transform: translate(10px, 10px); }
+.aboutGrid { padding-bottom: 10px; }
+@media (max-width: 860px) { .aboutGrid { padding-right: 10px; } }
+@media (max-width: 860px) { .aboutGrid { padding-bottom: 0; } }
+
+/* ---------- Tighter standard section rhythm (final) ----------
+   desktop 56px above/below each section, tablet 44px, phone 32px */
+.section, .tight, .tdSection, .contactSec { padding-top: 56px; padding-bottom: 56px; }
+.dealerSec { padding-bottom: 56px; } .dealerWrap { padding-top: 56px; } .dealerBand { height: 320px; }
+.section.priceSec { padding-top: 0; }
+.h3c, .pageTitle, .pageTitle2, .galTitle { margin-bottom: 32px; }
+.priceGrid, .featGrid { margin-top: 28px; }
+.dealerNote { margin-top: 18px; }
+@media (max-width: 860px) {
+  .section, .tight, .tdSection, .contactSec { padding-top: 44px; padding-bottom: 44px; }
+  .dealerSec { padding-bottom: 44px; } .dealerWrap { padding-top: 44px; }
+}
+@media (max-width: 560px) {
+  .section, .tight, .tdSection, .contactSec { padding-top: 32px; padding-bottom: 32px; }
+  .dealerSec { padding-bottom: 32px; } .dealerWrap { padding-top: 32px; }
+  .dealerBand { height: 300px; }
+  .h3c, .pageTitle, .pageTitle2, .galTitle { margin-bottom: 22px; }
+  .prodBlock { margin-bottom: 22px; }
+  .asInner { padding-top: 36px; padding-bottom: 32px; }
+}
+
+/* Dealership form card: same width as the gallery / page body */
+.dealerWrap { max-width: calc(80rem - 48px); }
+.dealerCard { width: 100%; padding: 36px 40px; }
+.dealerHead { max-width: 760px; margin: 0 auto; }
+@media (max-width: 560px) { .dealerCard { padding: 24px 18px; } }
+@media (max-width: 560px) { .dealerSec { padding-left: 14px; padding-right: 14px; } }
+
+/* Price breakdown on phones: less padding so the titles fit on one line */
+@media (max-width: 560px) {
+  .priceCard { padding: 16px; gap: 12px; border-radius: 18px; }
+  .priceRow { padding: 16px; border-radius: 14px; }
+  .priceHead h3 { font-size: 19px; }
+  .priceRow h4 { font-size: clamp(16px, 5.2vw, 20px); margin-top: 8px; }
+  .priceAmt { font-size: 34px; margin: 4px 0 6px; }
+  .priceAmt i { width: 30px; height: 5px; }
+  .priceRow small { font-size: 14px; }
+}
+
+/* Back-to-top button sits at the bottom right */
+.toTop { left: auto; right: 20px; }
+@media (max-width: 560px) { .toTop { left: auto; right: 12px; } }
+
+/* Pricing follows the Test Drive card on white: same gap as every other white/white pair */
+.section.priceSec { padding-top: 56px; }
+@media (max-width: 860px) { .section.priceSec { padding-top: 44px; } }
+@media (max-width: 560px) { .section.priceSec { padding-top: 32px; } }

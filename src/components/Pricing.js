@@ -14,7 +14,7 @@ export default function Pricing({ image }) {
       <div className={styles.container}>
         <Reveal>
           <span className={styles.eyebrowLine}>Pricing</span>
-          <h2 className={styles.secTitle}>Vehicle price &amp; licence fee</h2>
+          <h2 className={`${styles.secTitle} ${styles.priceTitle}`}>Vehicle price &amp; licence fee</h2>
           <p className={styles.secSub}>View the two costs separately, in Bangladeshi taka.</p>
         </Reveal>
         <div className={styles.priceGrid}>
