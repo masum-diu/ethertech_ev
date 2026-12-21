@@ -904,3 +904,6 @@
 .header .navCta:active { transform: translateY(0); }
 .header .navCta .shine { display: none; }
 .nav > .navMobileOnly { font-weight: 700; }
+
+/* Pricing follows the Test Drive card on the same white background: tighter top space */
+.section.priceSec { padding-top: 16px; }

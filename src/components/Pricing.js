@@ -10,7 +10,7 @@ const ROWS = [
 
 export default function Pricing({ image }) {
   return (
-    <section id="pricing" className={styles.section}>
+    <section id="pricing" className={`${styles.section} ${styles.priceSec}`}>
       <div className={styles.container}>
         <Reveal>
           <span className={styles.eyebrowLine}>Pricing</span>
