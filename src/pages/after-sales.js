@@ -7,7 +7,7 @@ import Reveal from '@/components/Reveal'
 import Placeholder from '@/components/Placeholder'
 import Icon from '@/components/Icon'
 import { COMPANY } from '@/components/config'
-import { fetchFooter, fetchNavbar } from '@/lib/cms'
+import { fetchFooter, fetchNavbar, fetchService } from '@/lib/cms'
 
 const services = [
   ['stepDoc', 'Repair & Maintenance', 'Describe your repair and maintenance service here.'],
@@ -23,10 +23,11 @@ const faqs = [
 ]
 
 export async function getStaticProps() {
-  return { props: { footer: await fetchFooter(), navbar: await fetchNavbar() }, revalidate: 60 }
+  const [footer, navbar, cms] = await Promise.all([fetchFooter(), fetchNavbar(), fetchService()])
+  return { props: { footer, navbar, cms }, revalidate: 60 }
 }
 
-export default function AfterSales({ footer = {}, navbar = {} }) {
+export default function AfterSales({ footer = {}, navbar = {}, cms = {} }) {
   const [open, setOpen] = useState(0)
   return (
     <div className={styles.page}>
@@ -37,11 +38,16 @@ export default function AfterSales({ footer = {}, navbar = {} }) {
       <Header data={navbar} />
       <main>
         <section className={`${styles.hero} ${styles.heroShort}`}>
+          {cms.heroImage && <div className={styles.heroBg}><img src={cms.heroImage} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} /></div>}
           <div className={styles.heroShade} /><div className={styles.blob1} /><div className={styles.blob2} />
           <div className={styles.heroInner}>
-            <span className={styles.eyebrow}>Service</span>
-            <h1>After-sales <span className={styles.gradText}>Service</span></h1>
-            <p className={styles.heroSub}>We keep you on the road long after delivery.</p>
+            <span className={styles.eyebrow}>{cms.eyebrow || 'Service'}</span>
+            <h1>{(() => {
+              const t = cms.title || 'After-sales Service'
+              const w = t.split(/\s+/)
+              return w.length > 1 ? <>{w.slice(0, -1).join(' ')} <span className={styles.gradText}>{w[w.length - 1]}</span></> : t
+            })()}</h1>
+            <p className={styles.heroSub}>{cms.sub || 'We keep you on the road long after delivery.'}</p>
           </div>
         </section>
         <section className={styles.section}>
@@ -53,7 +59,11 @@ export default function AfterSales({ footer = {}, navbar = {} }) {
                 </Reveal>
               ))}
             </div>
-            <div style={{ marginTop: 48 }}><Placeholder label="Service center photo" style={{ aspectRatio: '16/6', borderRadius: 32 }} /></div>
+            <div style={{ marginTop: 48 }}>
+              {cms.photo
+                ? <div className={styles.svcStage}><div className={styles.svcFloor} /><img src={cms.photo} alt="Service vehicle" loading="lazy" className={styles.svcImg} /></div>
+                : <Placeholder label="Service center photo" style={{ aspectRatio: '16/6', borderRadius: 32 }} />}
+            </div>
           </div>
         </section>
         <section id="faq" className={`${styles.section} ${styles.gray}`}>

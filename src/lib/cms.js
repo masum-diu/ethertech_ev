@@ -126,6 +126,23 @@ export function pickHome(page) {
     if (Object.keys(svc).length) out.service = svc
   }
 
+  // Pricing (section 12): eyebrow, title, subtitle, vehicle image and the price breakdown rows
+  const pr = list[11] || []
+  const prc = {}
+  const prEyebrow = pr.find((c) => c.type === 'title')?.value; if (prEyebrow) prc.eyebrow = String(prEyebrow).replace(/^[\s-]+/, '')
+  const prTd = pr.find((c) => c.type === 'titledescription')?._mave
+  if (prTd?.title) prc.title = prTd.title
+  const prSub = stripHtml(prTd?.description); if (prSub) prc.sub = prSub
+  const prImg = mediaUrl(pr.find((c) => c.type === 'media')?._mave); if (prImg) prc.image = prImg
+  const prBox = pr.find((c) => c.type === 'infobox')?._mave
+  if (prBox?.title) prc.boxTitle = prBox.title
+  const prRows = (prBox?.infoItems || []).filter((i) => i.title).map((i) => {
+    const amt = stripHtml(i.secondTitle).replace(/^BDT\s*/i, '')
+    return { tag: i.title, title: stripHtml(i.description), price: /\d/.test(amt) ? amt : null, note: stripHtml(i.secondDescription) }
+  })
+  if (prRows.length) prc.rows = prRows
+  if (Object.keys(prc).length) out.pricing = prc
+
   const meta = page.head || {}
   if (meta.description) out.metaDescription = meta.description
   return out
@@ -190,5 +207,27 @@ export async function fetchNavbar() {
     .filter((i) => i && i.title)
     .map((i) => [i.title, rel(i.link), (rel(i.link).split('#')[1] || (rel(i.link) === '/' ? 'home' : null))])
   if (items.length) out.items = items
+  return out
+}
+
+// After-sales page (CMS page 13): hero (eyebrow, title, subtitle, background) + service-centre photo.
+// The service cards and FAQ are not in the CMS yet, so they keep their built-in text.
+export const CMS_SERVICE_URL = process.env.CMS_SERVICE_URL || `${CMS_ORIGIN}/ether_ev/api/pages/13`
+
+export async function fetchService() {
+  const page = await fetchPage(CMS_SERVICE_URL)
+  const sections = page?.body?.data
+  if (!sections) return {}
+  const list = Object.keys(sections)
+    .sort((a, b) => parseInt(a.split('_')[1], 10) - parseInt(b.split('_')[1], 10))
+    .map((k) => sections[k].data || [])
+  const out = {}
+  const s1 = list[0] || []
+  const eyebrow = s1.find((c) => c.type === 'title')?.value; if (eyebrow) out.eyebrow = eyebrow
+  const td = s1.find((c) => c.type === 'titledescription')?._mave
+  if (td?.title) out.title = td.title.trim()
+  const sub = stripHtml(td?.description); if (sub) out.sub = sub
+  const hero = mediaUrl(s1.find((c) => c.type === 'media')?._mave); if (hero) out.heroImage = hero
+  const photo = mediaUrl((list[1] || []).find((c) => c.type === 'media')?._mave); if (photo) out.photo = photo
   return out
 }

@@ -420,7 +420,7 @@ export default function Home({ cms = {}, footer = {}, navbar = {} }) {
           </div>
         </section>
 
-        <Pricing />
+        <Pricing data={cms.pricing} />
         <Dealership />
 
         {SHOW.extras && (

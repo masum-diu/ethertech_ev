@@ -1162,3 +1162,20 @@
   .contactGrid { padding: 24px 40px; gap: 32px; }
   .prodSlider, .prodSlider.energyBox { min-height: 280px; }
 }
+
+/* After-sales: the whole vehicle photo on a soft stage (never cropped) */
+.svcStage { position: relative; display: grid; place-items: center; height: clamp(300px, 36vw, 480px); border-radius: 32px; overflow: hidden;
+  background: radial-gradient(60% 70% at 50% 45%, rgba(252, 184, 19, .28), rgba(252, 184, 19, 0) 70%), linear-gradient(135deg, #fffaf0, #eef1f5); border: 1px solid #f1e6c8; }
+.svcStage::before, .svcStage::after { content: ''; position: absolute; border-radius: 50%; border: 2px solid rgba(252, 184, 19, .35); }
+.svcStage::before { width: 62%; aspect-ratio: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.svcStage::after { width: 90%; aspect-ratio: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); border-color: rgba(252, 184, 19, .18); }
+.svcFloor { position: absolute; left: 50%; bottom: 9%; width: 42%; height: 7%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(24, 27, 32, .28), rgba(24, 27, 32, 0)); }
+.svcImg { position: relative; z-index: 1; height: 88%; width: auto; max-width: 90%; object-fit: contain; filter: drop-shadow(0 18px 24px rgba(24, 27, 32, .22)); animation: svcFloat 6s ease-in-out infinite; }
+@keyframes svcFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .svcImg { animation: none; } }
+:global(html[data-theme='night']) .svcStage { background: radial-gradient(60% 70% at 50% 45%, rgba(252, 184, 19, .22), rgba(252, 184, 19, 0) 70%), linear-gradient(135deg, #20252c, #181B20); border-color: #2d333b; }
+.svcStage { --sh: clamp(300px, 36vw, 480px); height: var(--sh); }
+.svcImg { height: calc(var(--sh) * .84); max-height: none; margin-bottom: calc(var(--sh) * .02); }
+
+/* Pricing: photo fills the frame edge to edge */
+.priceImgIn img { object-position: center 15%; }
