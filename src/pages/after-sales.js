@@ -38,7 +38,7 @@ export default function AfterSales({ footer = {}, navbar = {}, cms = {} }) {
       <Header data={navbar} />
       <main>
         <section className={`${styles.hero} ${styles.heroShort}`}>
-          {cms.heroImage && <div className={styles.heroBg}><img src={cms.heroImage} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} /></div>}
+          {cms.heroImage && <div className={styles.heroBg}><img  src={cms.heroImage} alt="" /></div>}
           <div className={styles.heroShade} /><div className={styles.blob1} /><div className={styles.blob2} />
           <div className={styles.heroInner}>
             <span className={styles.eyebrow}>{cms.eyebrow || 'Service'}</span>
@@ -61,7 +61,7 @@ export default function AfterSales({ footer = {}, navbar = {}, cms = {} }) {
             </div>
             <div style={{ marginTop: 48 }}>
               {cms.photo
-                ? <div className={styles.svcStage}><div className={styles.svcFloor} /><img src={cms.photo} alt="Service vehicle" loading="lazy" className={styles.svcImg} /></div>
+                ? <div className={styles.svcStage}><div className={styles.svcFloor} /><img style={{ borderRadius: 32 }} src={cms.photo} alt="Service vehicle" loading="lazy" className={styles.svcImg} /></div>
                 : <Placeholder label="Service center photo" style={{ aspectRatio: '16/6', borderRadius: 32 }} />}
             </div>
           </div>
