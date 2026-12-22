@@ -3,6 +3,7 @@ import { useRouter } from 'next/router'
 import styles from '@/styles/Home.module.css'
 import Tilt from './Tilt'
 import Icon from './Icon'
+import ThemeToggle from './ThemeToggle'
 import { COMPANY } from './config'
 
 const nav = [
@@ -64,9 +65,11 @@ export default function Header() {
         </nav>
 
         <div className={styles.headerRight}>
+          <ThemeToggle />
           <a className={`${styles.btn} ${styles.btnSm} ${styles.navCta}`} href="/#contact">Contact Us</a>
         </div>
 
+        <ThemeToggle className={styles.themeBtnM} />
         <button className={styles.burger} aria-label="Menu" onClick={() => setOpen(!open)}>{open
           ? <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
           : <Icon name="bars" size="22px" />}</button>

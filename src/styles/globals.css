@@ -110,3 +110,8 @@ a {
 
 /* Form controls and buttons use the page font (Inter) */
 button, input, select, textarea { font-family: inherit; }
+
+/* Night mode */
+html[data-theme='night'] { color-scheme: dark; }
+html[data-theme='night'] body { background: #0e1115; }
+html[data-theme='night'] ::-webkit-scrollbar-track { background: #12151a; }

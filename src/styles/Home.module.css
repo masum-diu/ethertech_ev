@@ -1019,3 +1019,104 @@
 .section.priceSec { padding-top: 56px; }
 @media (max-width: 860px) { .section.priceSec { padding-top: 44px; } }
 @media (max-width: 560px) { .section.priceSec { padding-top: 32px; } }
+
+/* ---------- Night mode (html[data-theme='night']) ---------- */
+.themeBtn { display: inline-grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #e5e5e3; background: #fff; color: var(--dark); cursor: pointer; transition: transform .25s, background .25s, color .25s, border-color .25s; }
+.themeBtn:hover { transform: rotate(-12deg) scale(1.06); }
+.themeBtnM { display: none; margin-left: auto; margin-right: 6px; }
+@media (max-width: 1000px) { .themeBtnM { display: inline-grid; } }
+:global(html[data-theme='night']) .page { background:#0e1115;color:#e8eaee; }
+:global(html[data-theme='night']) .section { background:#0e1115; }
+:global(html[data-theme='night']) .gray { background:#13171c; }
+:global(html[data-theme='night']) .header { background:#12151a;border-bottom-color:#232830; }
+:global(html[data-theme='night']) .nav { background:#1a1e24;border-color:#2a2f37; }
+:global(html[data-theme='night']) .nav > a,
+:global(html[data-theme='night']) .dropBtn { color:#c5cbd3; }
+:global(html[data-theme='night']) .nav > a:hover { background:rgba(252,184,19,.16);color:#fff; }
+:global(html[data-theme='night']) .nav > a.navActive { background:rgba(252,184,19,.24);color:#fff !important; }
+:global(html[data-theme='night']) .logoImg:not(.logoImgLight) { filter:brightness(0) invert(1); }
+:global(html[data-theme='night']) .themeBtn { background:#1a1e24;border-color:#2f353e;color:#fcd34d; }
+:global(html[data-theme='night']) .pageTitle,
+:global(html[data-theme='night']) .pageTitle2,
+:global(html[data-theme='night']) .h3c,
+:global(html[data-theme='night']) .galTitle,
+:global(html[data-theme='night']) .secTitle,
+:global(html[data-theme='night']) .bigTitle,
+:global(html[data-theme='night']) .prodTitle,
+:global(html[data-theme='night']) .tdLeft h2,
+:global(html[data-theme='night']) .featCard h3,
+:global(html[data-theme='night']) .priceHead h3,
+:global(html[data-theme='night']) .priceRow h4,
+:global(html[data-theme='night']) .priceAmt,
+:global(html[data-theme='night']) .dealerCard h3,
+:global(html[data-theme='night']) .dealerTop,
+:global(html[data-theme='night']) .tdField span,
+:global(html[data-theme='night']) .prodBlock > h2 { color:#f3f4f6; }
+:global(html[data-theme='night']) .kicker,
+:global(html[data-theme='night']) .eyebrowLine,
+:global(html[data-theme='night']) .tdTag { color:#fcd34d; }
+:global(html[data-theme='night']) .eyebrowLine { color:#f3f4f6; }
+:global(html[data-theme='night']) .justify,
+:global(html[data-theme='night']) .secSub,
+:global(html[data-theme='night']) .tdLeft p,
+:global(html[data-theme='night']) .featCard p,
+:global(html[data-theme='night']) .priceRow small,
+:global(html[data-theme='night']) .priceFoot,
+:global(html[data-theme='night']) .dealerSub,
+:global(html[data-theme='night']) .dealerNote,
+:global(html[data-theme='night']) .tdPerks li,
+:global(html[data-theme='night']) .priceTop { color:#a9b1bc; }
+:global(html[data-theme='night']) .featCard { background:#181c22;border-color:#2a2f37; }
+:global(html[data-theme='night']) .featHot { background:rgba(252,184,19,.12);border-color:rgba(252,184,19,.45); }
+:global(html[data-theme='night']) .featCard:hover { background:rgba(252,184,19,.12);border-color:rgba(252,184,19,.45); }
+:global(html[data-theme='night']) .featIc { background:rgba(252,184,19,.16);color:#fcd34d; }
+:global(html[data-theme='night']) .tdCard,
+:global(html[data-theme='night']) .priceCard,
+:global(html[data-theme='night']) .dealerCard { background:#171b21;border-color:#2a2f37;box-shadow:0 20px 50px rgba(0,0,0,.45); }
+:global(html[data-theme='night']) .tdTag { background:rgba(252,184,19,.16); }
+:global(html[data-theme='night']) .tdField input,
+:global(html[data-theme='night']) .tdField select,
+:global(html[data-theme='night']) .tdField textarea,
+:global(html[data-theme='night']) .fields input,
+:global(html[data-theme='night']) .fields textarea { background:#0f1216;border-color:#2d333b;color:#e8eaee; }
+:global(html[data-theme='night']) .tdField input:focus,
+:global(html[data-theme='night']) .tdField select:focus,
+:global(html[data-theme='night']) .tdField textarea:focus,
+:global(html[data-theme='night']) .fields input:focus,
+:global(html[data-theme='night']) .fields textarea:focus { background:#12161b; }
+:global(html[data-theme='night']) .priceRow { background:#20252c; }
+:global(html[data-theme='night']) .priceRowHot,
+:global(html[data-theme='night']) .priceRow:hover { background:rgba(252,184,19,.14); }
+:global(html[data-theme='night']) .priceAmt i { background:#f3f4f6; }
+:global(html[data-theme='night']) .priceHead span { background:#262b33;color:#e8eaee; }
+:global(html[data-theme='night']) .priceImg { background:#1b2027; }
+:global(html[data-theme='night']) .dealerSec { background:#0e1115; }
+:global(html[data-theme='night']) .dealerBand { background:rgba(252,184,19,.1);border-bottom-color:#2a2f37; }
+:global(html[data-theme='night']) .pill { background:#1c2128;border-color:#3a3f48;color:#fcd34d; }
+:global(html[data-theme='night']) .dealerHead p { color:#d9cfa8; }
+:global(html[data-theme='night']) .dealerBar i { background:#2d333b; }
+:global(html[data-theme='night']) .dealerFoot { border-top-color:#2d333b; }
+:global(html[data-theme='night']) .dealerBack { background:#171b21;border-color:#2d333b;color:#e8eaee; }
+:global(html[data-theme='night']) .dealerCheck { background:rgba(252,184,19,.16);color:#fcd34d; }
+:global(html[data-theme='night']) .dealerDone p { color:#a9b1bc; }
+:global(html[data-theme='night']) .contactSec { background:linear-gradient(to bottom,#0e1115,rgba(252,184,19,.07),#0e1115); }
+:global(html[data-theme='night']) .formCard { background:rgba(24,28,34,.96);border-color:#2a2f37; }
+:global(html[data-theme='night']) .toggle { background:#12151a; }
+:global(html[data-theme='night']) .toggle button { color:#aeb6c1; }
+:global(html[data-theme='night']) .footer { background:linear-gradient(100deg,#1c1708 0%,#0f1216 40%,#0b0d10 100%); }
+:global(html[data-theme='night']) .gsSlide { box-shadow:0 10px 25px rgba(0,0,0,.5); }
+:global(html[data-theme='night']) .prodSlider,
+:global(html[data-theme='night']) .catSlider { border-color:#2a2f37;box-shadow:0 20px 40px rgba(0,0,0,.5); }
+:global(html[data-theme='night']) .energyCard,
+:global(html[data-theme='night']) .stepCard,
+:global(html[data-theme='night']) .howCard,
+:global(html[data-theme='night']) .faq,
+:global(html[data-theme='night']) .distBox { background:#171b21;border-color:#2a2f37; }
+:global(html[data-theme='night']) .priceImgIn { background: linear-gradient(135deg, #20252c, #14181d) !important; color: #8d96a3; }
+:global(html[data-theme='night']) .dealerStep { color: #fcd34d; }
+:global(html[data-theme='night']) .dealerBar i.on { background: var(--green); }
+:global(html[data-theme='night']) .dealerTop { color: #e8eaee; }
+:global(html[data-theme='night']) .gsSlide .ph, :global(html[data-theme='night']) .priceImg .ph { background: linear-gradient(135deg, #20252c, #14181d); }
+:global(html[data-theme='night']) .burger { color: #f3f4f6; }
+:global(html[data-theme='night']) .dropMenu { background: #171b21; border-color: #2a2f37; }
+:global(html[data-theme='night']) .dropMenu a { color: #c5cbd3; }
