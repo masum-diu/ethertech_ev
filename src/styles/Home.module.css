@@ -1120,3 +1120,5 @@
 :global(html[data-theme='night']) .burger { color: #f3f4f6; }
 :global(html[data-theme='night']) .dropMenu { background: #171b21; border-color: #2a2f37; }
 :global(html[data-theme='night']) .dropMenu a { color: #c5cbd3; }
+/* Night mode: WhatsApp / Email toggle labels are white */
+:global(html[data-theme='night']) .toggle button, :global(html[data-theme='night']) .toggle button.tOn, :global(html[data-theme='night']) .toggle button svg { color: #fff; }
