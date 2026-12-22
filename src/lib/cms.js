@@ -109,6 +109,23 @@ export function pickHome(page) {
     const em = its.find((t) => /^\S+@\S+\.\S+$/.test(t)); if (em) out.contactEmail = em
   }
 
+  // After-sales banner (section 11): card with image + 4 content items (eyebrow, heading, text, phone, email)
+  const sv = list[10]?.find((c) => c.type === 'card')?._mave
+  if (sv) {
+    const it = sv.additional?.content_items || []
+    const txt = (i) => stripHtml(i?.description_en)
+    const svc = {}
+    if (it[0]?.title_en) svc.eyebrow = it[0].title_en
+    if (it[1]?.title_en) svc.title = it[1].title_en
+    if (txt(it[1])) svc.text = txt(it[1])
+    if (it[2]?.title_en) svc.phoneLabel = it[2].title_en
+    if (txt(it[2])) svc.phone = txt(it[2])
+    if (it[3]?.title_en) svc.emailLabel = it[3].title_en
+    if (txt(it[3])) svc.email = txt(it[3])
+    const img = mediaUrl(sv.media_files); if (img) svc.image = img
+    if (Object.keys(svc).length) out.service = svc
+  }
+
   const meta = page.head || {}
   if (meta.description) out.metaDescription = meta.description
   return out

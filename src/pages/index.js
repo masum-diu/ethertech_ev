@@ -329,7 +329,7 @@ export default function Home({ cms = {}, footer = {}, navbar = {} }) {
           </div>
         </section>
 
-        <AfterSalesBanner />
+        <AfterSalesBanner data={cms.service} />
 
         {/* CLIENTS */}
         <section id="clients" className={`${styles.section} ${styles.gray}`}>

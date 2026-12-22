@@ -1122,3 +1122,43 @@
 :global(html[data-theme='night']) .dropMenu a { color: #c5cbd3; }
 /* Night mode: WhatsApp / Email toggle labels are white */
 :global(html[data-theme='night']) .toggle button, :global(html[data-theme='night']) .toggle button.tOn, :global(html[data-theme='night']) .toggle button svg { color: #fff; }
+
+/* ---------- Laptop / desktop: every section fits one screen, no scrolling inside it ---------- */
+@media (min-width: 1001px) {
+  .aboutGrid { grid-template-columns: .8fr 1.2fr; gap: 56px; }
+  .aboutGrid .justify { margin-top: 14px; font-size: 15px; line-height: 1.6; }
+  .aboutGrid .bigTitle { font-size: clamp(30px, 3.4vw, 42px); }
+  .aboutGrid .kicker { margin-bottom: 8px; font-size: 16px; }
+  .prodSlider, .prodSlider.energyBox { height: min(500px, calc(100vh - 300px)); min-height: 320px; }
+}
+@media (min-width: 1001px) and (max-height: 860px) {
+  .section, .tight, .tdSection, .contactSec { padding-top: 32px; padding-bottom: 32px; }
+  .section.priceSec { padding-top: 32px; }
+  .dealerSec { padding-bottom: 32px; } .dealerWrap { padding-top: 32px; } .dealerBand { height: 260px; }
+  .priceGrid, .featGrid { margin-top: 20px; }
+  .priceCard { padding: 20px; gap: 10px; }
+  .dealerCard { margin-top: 20px; padding: 24px 32px; gap: 12px; }
+  .dealerHead p { margin-top: 8px; font-size: 16px; }
+  .dealerBody, .dealerDone { min-height: 200px; }
+  .dealerNote { margin-top: 14px; }
+  .contactGrid { padding: 36px 48px; }
+  .prodBlock { margin-bottom: 32px; }
+}
+@media (min-width: 1001px) and (max-height: 720px) {
+  .aboutGrid .justify { margin-top: 10px; font-size: 14px; line-height: 1.5; }
+  .aboutGrid .bigTitle { font-size: 32px; }
+  .aboutGrid { gap: 40px; }
+  .section, .tight, .tdSection, .contactSec { padding-top: 24px; padding-bottom: 24px; }
+  .section.priceSec { padding-top: 24px; }
+  .secTitle { font-size: 34px; }
+  .priceCard { padding: 14px 18px; gap: 6px; }
+  .priceGrid, .featGrid { margin-top: 14px; gap: 16px; }
+  .dealerSec { padding-bottom: 24px; } .dealerWrap { padding-top: 24px; }
+  .dealerCard { margin-top: 14px; padding: 18px 28px; gap: 8px; }
+  .dealerCard h3, .dealerDone h3 { font-size: 24px; }
+  .dealerBody, .dealerDone { min-height: 160px; gap: 10px; }
+  .dealerHead p { font-size: 15px; }
+  .dealerNote { display: none; }
+  .contactGrid { padding: 24px 40px; gap: 32px; }
+  .prodSlider, .prodSlider.energyBox { min-height: 280px; }
+}
