@@ -7,7 +7,7 @@ import Reveal from '@/components/Reveal'
 import Placeholder from '@/components/Placeholder'
 import Icon from '@/components/Icon'
 import { COMPANY } from '@/components/config'
-import { fetchFooter } from '@/lib/cms'
+import { fetchFooter, fetchNavbar } from '@/lib/cms'
 
 const services = [
   ['stepDoc', 'Repair & Maintenance', 'Describe your repair and maintenance service here.'],
@@ -23,10 +23,10 @@ const faqs = [
 ]
 
 export async function getStaticProps() {
-  return { props: { footer: await fetchFooter() }, revalidate: 60 }
+  return { props: { footer: await fetchFooter(), navbar: await fetchNavbar() }, revalidate: 60 }
 }
 
-export default function AfterSales({ footer = {} }) {
+export default function AfterSales({ footer = {}, navbar = {} }) {
   const [open, setOpen] = useState(0)
   return (
     <div className={styles.page}>
@@ -34,7 +34,7 @@ export default function AfterSales({ footer = {} }) {
         <title>After-sales Service – {COMPANY}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
-      <Header />
+      <Header data={navbar} />
       <main>
         <section className={`${styles.hero} ${styles.heroShort}`}>
           <div className={styles.heroShade} /><div className={styles.blob1} /><div className={styles.blob2} />

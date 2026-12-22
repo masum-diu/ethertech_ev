@@ -59,7 +59,7 @@ export default function Footer({ data = {} }) {
           </div>
 
           <div className={styles.footerCol4}>
-            <h4>Get in touch</h4>
+            <h4>{data.contactTitle || 'Get in touch'}</h4>
             <a className={styles.fcontact} href={`tel:${phoneRaw}`}><Icon name="phone" size="14px" />{phone}</a>
             <a className={styles.fcontact} href={`mailto:${email}`}><Icon name="mail" size="14px" />{email}</a>
             <div className={styles.socials}>

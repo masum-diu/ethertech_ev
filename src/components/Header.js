@@ -6,7 +6,7 @@ import Icon from './Icon'
 import ThemeToggle from './ThemeToggle'
 import { COMPANY } from './config'
 
-const nav = [
+const DEFAULT_NAV = [
   ['Home', '/', 'home'],
   ['About', '/#about', 'about'],
   ['Solutions', '/#products', 'products'],
@@ -17,7 +17,8 @@ const nav = [
   ['Gallery', '/#gallery', 'gallery'],
 ]
 
-export default function Header() {
+export default function Header({ data = {} }) {
+  const nav = data.items && data.items.length ? data.items : DEFAULT_NAV
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('Home')
@@ -26,7 +27,7 @@ export default function Header() {
 
   // Scroll spy: highlight the link of the section currently in view.
   useEffect(() => {
-    if (!onHome) { setActive('Service'); return }
+    if (!onHome) { setActive((nav.find((n) => !n[2]) || [''])[0]); return }
     const map = nav.filter((n) => n[2]).map((n) => [n[2], n[0]])
     const on = () => {
       const y = window.scrollY + 140
@@ -40,7 +41,7 @@ export default function Header() {
     on()
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
-  }, [onHome])
+  }, [onHome, nav])
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24)
@@ -55,7 +56,7 @@ export default function Header() {
     <header className={styles.header}>
       <div className={styles.headerLine} />
       <div className={`${styles.headerInner} ${scrolled ? styles.compact : ''}`}>
-        <Tilt max={12} perspective={600} stiffness={200} damping={15}><a href="/" className={styles.logo}><img src="/logo.png" alt={COMPANY} className={styles.logoImg} /></a></Tilt>
+        <Tilt max={12} perspective={600} stiffness={200} damping={15}><a href="/" className={styles.logo}><img src={data.logo || "/logo.png"} alt={COMPANY} className={styles.logoImg} /></a></Tilt>
 
         <nav className={`${styles.nav} ${open ? styles.navOpen : ''}`}>
           {nav.map(([label, href]) => (

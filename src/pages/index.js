@@ -17,7 +17,7 @@ import Dealership from '@/components/Dealership'
 import useHeroEffects from '@/components/useHeroEffects'
 import Reveal, { Counter } from '@/components/Reveal'
 import { COMPANY, PHONE, PHONE_RAW, EMAIL } from '@/components/config'
-import { fetchPage, pickHome, fetchFooter } from '@/lib/cms'
+import { fetchPage, pickHome, fetchFooter, fetchNavbar } from '@/lib/cms'
 
 const SHOW = { extras: false, energy: false } // false = hidden (code kept)
 const HIDDEN_PRODUCTS = ['Battery Swap Cabinet', 'Electric Motor Cycle']
@@ -52,11 +52,11 @@ function Tag({ children }) {
 // Content comes from the CMS (page 12) and is refreshed at most once a minute.
 // If the CMS is unreachable the built-in defaults below are used instead.
 export async function getStaticProps() {
-  const [page, footer] = await Promise.all([fetchPage(), fetchFooter()])
-  return { props: { cms: pickHome(page), footer }, revalidate: 60 }
+  const [page, footer, navbar] = await Promise.all([fetchPage(), fetchFooter(), fetchNavbar()])
+  return { props: { cms: pickHome(page), footer, navbar }, revalidate: 60 }
 }
 
-export default function Home({ cms = {}, footer = {} }) {
+export default function Home({ cms = {}, footer = {}, navbar = {} }) {
   const [splash, setSplash] = useState(true)
   const [award, setAward] = useState(0)
   const [mode, setMode] = useState('whatsapp')
@@ -155,7 +155,7 @@ export default function Home({ cms = {}, footer = {} }) {
         </div>
       )}
 
-      <Header />
+      <Header data={navbar} />
 
       <main>
         {/* HERO: single zoomed background image + overlays (not a slider) */}
@@ -472,12 +472,14 @@ export default function Home({ cms = {}, footer = {} }) {
               <div className={styles.cb1} /><div className={styles.cb2} /><div className={styles.cb3} />
               <div className={styles.contactGrid}>
                 <div className={styles.contactLeft}>
-                  <Tag>Get in touch</Tag>
-                  <h2>Let’s talk about <span className={styles.gradText}>Energy</span></h2>
-                  <p>Ready to electrify your fleet? Reach out and our team will help you find the right clean-mobility solution.</p>
+                  <Tag>{cms.contactTag || 'Get in touch'}</Tag>
+                  {cms.contactHeading
+                    ? <h2>{cms.contactHeading.replace(/\s*\S+$/, '')} <span className={styles.gradText}>{cms.contactHeading.split(/\s+/).pop()}</span></h2>
+                    : <h2>Let’s talk about <span className={styles.gradText}>Energy</span></h2>}
+                  <p>{cms.contactText || 'Ready to electrify your fleet? Reach out and our team will help you find the right clean-mobility solution.'}</p>
                   <div className={styles.cLinks}>
-                    <a href={`tel:${PHONE_RAW}`}><span><Icon name="phone" size="18px" /></span>{PHONE}</a>
-                    <a href={`mailto:${EMAIL}`}><span><Icon name="mail" size="18px" /></span>{EMAIL}</a>
+                    <a href={`tel:${cms.contactPhone ? cms.contactPhone.replace(/[^\d+]/g, '') : PHONE_RAW}`}><span><Icon name="phone" size="18px" /></span>{cms.contactPhone || PHONE}</a>
+                    <a href={`mailto:${cms.contactEmail || EMAIL}`}><span><Icon name="mail" size="18px" /></span>{cms.contactEmail || EMAIL}</a>
                   </div>
                 </div>
                 <div className={styles.formCard}>

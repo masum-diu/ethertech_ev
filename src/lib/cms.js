@@ -98,6 +98,17 @@ export function pickHome(page) {
     if (paras.length) out.aboutParas = paras
   }
 
+  // Contact (section 10): "Get in touch" box with heading, text, phone and email
+  const ct = list[9]?.find((c) => c.type === 'infobox')?._mave
+  if (ct) {
+    if (ct.title) out.contactTag = ct.title
+    if (ct.secondTitle) out.contactHeading = ct.secondTitle
+    const txt = stripHtml(ct.secondDescription); if (txt) out.contactText = txt
+    const its = (ct.infoItems || []).map((i) => i.title).filter(Boolean)
+    const ph = its.find((t) => /^\+?\d[\d\s-]{6,}$/.test(t)); if (ph) out.contactPhone = ph
+    const em = its.find((t) => /^\S+@\S+\.\S+$/.test(t)); if (em) out.contactEmail = em
+  }
+
   const meta = page.head || {}
   if (meta.description) out.metaDescription = meta.description
   return out
@@ -126,17 +137,41 @@ export function pickFooter(page) {
     if (items.length) out.exploreItems = items
   }
   const visit = boxes[1]
+  const touch = boxes[2]
+  const isMail = (t) => /^\S+@\S+\.\S+$/.test(t || '')
+  const isPhone = (t) => /^\+?[0-9][0-9\s-]{6,}$/.test(t || '') || /^\+?\d[\dX\s-]{6,}$/i.test(t || '')
   if (visit) {
     if (visit.title) out.visitTitle = visit.title
-    const items = visit.infoItems || []
-    const isMail = (t) => /^\S+@\S+\.\S+$/.test(t || '')
-    const isPhone = (t) => /^\+?[0-9][0-9\s-]{6,}$/.test(t || '') || /^\+?\d[\dX\s-]{6,}$/i.test(t || '')
-    const phone = items.find((i) => isPhone(i.title))?.title
-    const email = items.find((i) => isMail(i.title))?.title
-    const places = items.filter((i) => !isPhone(i.title) && !isMail(i.title)).map((i) => ({ title: i.title, text: stripHtml(i.description) })).filter((i) => i.title)
+    const places = (visit.infoItems || []).filter((i) => !isPhone(i.title) && !isMail(i.title)).map((i) => ({ title: i.title, text: stripHtml(i.description) })).filter((i) => i.title)
     if (places.length) out.places = places
-    if (phone) out.phone = phone
-    if (email) out.email = email
   }
+  // "Get in touch": phone + email (also accepted inside the Visit Us box, as before)
+  if (touch?.title) out.contactTitle = touch.title
+  const contactItems = [...(touch?.infoItems || []), ...(visit?.infoItems || [])]
+  const phone = contactItems.find((i) => isPhone(i.title))?.title
+  const email = contactItems.find((i) => isMail(i.title))?.title
+  if (phone) out.phone = phone
+  if (email) out.email = email
+  return out
+}
+
+// Navbar (CMS navbars/1): logo + menu items. Absolute links to the site itself become
+// relative so they work on any domain. Anything missing keeps the built-in navbar.
+export const CMS_NAVBAR_URL = process.env.CMS_NAVBAR_URL || `${CMS_ORIGIN}/ether_ev/api/navbars/1`
+
+export async function fetchNavbar() {
+  const n = await fetchPage(CMS_NAVBAR_URL)
+  if (!n) return {}
+  const out = {}
+  const logo = mediaUrl(n.logo); if (logo) out.logo = logo
+  const rel = (l) => {
+    if (!l) return '/'
+    if (l.startsWith('#')) return '/' + l // "#about" must always mean the home page section
+    try { const u = new URL(l); return (u.pathname || '/') + u.hash } catch { return l.startsWith('/') ? l : '/' + l }
+  }
+  const items = (n.menu?.menu_items || [])
+    .filter((i) => i && i.title)
+    .map((i) => [i.title, rel(i.link), (rel(i.link).split('#')[1] || (rel(i.link) === '/' ? 'home' : null))])
+  if (items.length) out.items = items
   return out
 }
