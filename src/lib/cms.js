@@ -136,9 +136,12 @@ export function pickHome(page) {
   const prImg = mediaUrl(pr.find((c) => c.type === 'media')?._mave); if (prImg) prc.image = prImg
   const prBox = pr.find((c) => c.type === 'infobox')?._mave
   if (prBox?.title) prc.boxTitle = prBox.title
+  // Amount can sit in "secondDescription" ("BDT - 372000") or in the older "secondTitle"; the note is "altDescription".
+  const money = (t) => { const m = String(t || '').replace(/,/g, '').match(/\d+(?:\.\d+)?/); return m ? Number(m[0]).toLocaleString('en-IN') : null }
   const prRows = (prBox?.infoItems || []).filter((i) => i.title).map((i) => {
-    const amt = stripHtml(i.secondTitle).replace(/^BDT\s*/i, '')
-    return { tag: i.title, title: stripHtml(i.description), price: /\d/.test(amt) ? amt : null, note: stripHtml(i.secondDescription) }
+    const price = money(stripHtml(i.secondDescription)) || money(stripHtml(i.secondTitle))
+    const rawNote = stripHtml(i.altDescription) || (!money(stripHtml(i.secondDescription)) ? stripHtml(i.secondDescription) : '')
+    return { tag: i.title, title: stripHtml(i.description), price, note: price ? rawNote.replace(/\s*·\s*Amount pending/i, '') : rawNote }
   })
   if (prRows.length) prc.rows = prRows
   if (Object.keys(prc).length) out.pricing = prc

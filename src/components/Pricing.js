@@ -29,11 +29,11 @@ export default function Pricing({ data = {} }) {
               <div key={r.tag} className={`${styles.priceRow} ${i === 0 ? styles.priceRowHot : ''}`}>
                 <div className={styles.priceTop}><b>{r.tag}</b><b>{`0${i + 1}`}</b></div>
                 <h4>{r.title}</h4>
-                <div className={styles.priceAmt}>BDT {r.price ?? <i />}</div>
+                <div className={styles.priceAmt}>BDT{r.price ? ` - ${r.price}` : <> <i /></>}</div>
                 <small>{r.note}</small>
               </div>
             ))}
-            <p className={styles.priceFoot}>No prices are listed until the amounts are confirmed.</p>
+            {rows.some((r) => r.price == null) && <p className={styles.priceFoot}>No prices are listed until the amounts are confirmed.</p>}
           </Reveal>
         </div>
       </div>
